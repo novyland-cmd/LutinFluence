@@ -31,5 +31,5 @@
   "objectifsParPersonnage": 1,
   "nombreEvenements": 20,
   "decisionsParEvenement": 4,
-  "serveur": "https://lutinfluence-api.ton-sous-domaine.workers.dev"
+  "serveur": "https://lutinfluence-api.novyland.workers.dev"
 }
