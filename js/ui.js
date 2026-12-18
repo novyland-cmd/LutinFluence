@@ -39,7 +39,7 @@ export function render(s, { c, roles }) {
   const g = c.sauvegardeNoel
   const status = `<div class="status"><div class="row">Manche ${s.round}/${c.nombreManches}<strong>Noël ${s.gauge}/${g.maximum}</strong><span>Score · ${me.score}</span></div>
  <meter min="0" max="${g.maximum}" value="${s.gauge}" low="${g.seuilVictoire}" optimum="${g.maximum}"></meter>
- ${phase === 'VOTING' ? s.count + '/' + s.players.length + ' votes confirmés · Majorité à ${Math.floor(s.players.length / 2) + 1} · ' : ''}Objectif collectif ≥ ${g.seuilVictoire}
+ ${phase === 'VOTING' ? `${s.count}/${s.players.length} votes confirmés · Majorité à ${Math.floor(s.players.length / 2) + 1} · ` : ''}Objectif collectif ≥ ${g.seuilVictoire}
  <button id="secret" type="button" aria-haspopup="dialog" aria-controls="popup">Mon lutin et mon objectif</button></div>`
   const wait = `<article>Confirmations · ${s.count}/${s.players.length}<p>En attente des autres lutins…</p></article>`
   const ack = label => me.done ? wait : btn('ok', label)
