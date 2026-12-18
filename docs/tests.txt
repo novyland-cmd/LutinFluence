@@ -1,27 +1,32 @@
-✔ Configuration et équilibre des conséquences (2.591583ms)
-✔ 3 joueurs • six manches et déductions (2.18075ms)
-✔ 4 joueurs • six manches et déductions (0.523042ms)
-✔ 5 joueurs • six manches et déductions (0.43675ms)
-✔ 6 joueurs • six manches et déductions (0.564708ms)
-✔ 7 joueurs • six manches et déductions (0.394417ms)
-✔ 8 joueurs • six manches et déductions (0.398542ms)
-✔ Échecs immédiats et seuil final (0.27375ms)
-✔ Discrétion et victoire partagée (0.125333ms)
-✔ API • création, capacité, jeton et reprise de session (8.282666ms)
-✔ Invitation • génération du QR sans service externe (25.64525ms)
-✔ Fiche privée accessible pendant toutes les phases et les attentes (0.854666ms)
-✔ Fermer masque la fenêtre et efface le contenu privé (1.713709ms)
-✔ Sans majorité absolue, Noël perd un point et les scores restent inchangés (0.290709ms)
-✔ La pénalité peut faire tomber Noël à zéro (0.091875ms)
-✔ Départ de l’hôte dans la salle et invalidation du jeton (2.284916ms)
-✔ Départ pendant le vote avant ou après confirmation (0.121666ms)
-✔ Départ sous le minimum sans gagnant (0.06475ms)
-✔ Départ pendant les déductions sans bloquer le classement (0.093833ms)
-ℹ tests 19
+✔ Worker • votes et scores après restauration, jetons, fermeture et isolation (28.231042ms)
+✔ Worker • expiration, prolongation et alarme (0.958292ms)
+✔ Worker • CORS, taille, compatibilité et limites avant accès aux salles (0.576041ms)
+✔ Client • adresse API, empreinte, invitation et QR en production et sur Wi-Fi (53.274417ms)
+✔ Configuration et équilibre des conséquences (1.661042ms)
+✔ 3 joueurs • six manches et déductions (2.322958ms)
+✔ 4 joueurs • six manches et déductions (0.733458ms)
+✔ 5 joueurs • six manches et déductions (0.466875ms)
+✔ 6 joueurs • six manches et déductions (0.520875ms)
+✔ 7 joueurs • six manches et déductions (0.626667ms)
+✔ 8 joueurs • six manches et déductions (0.418166ms)
+✔ Échecs immédiats et seuil final (0.287875ms)
+✔ Discrétion et victoire partagée (0.135125ms)
+✔ API • création, capacité, jeton et reprise de session (8.4745ms)
+✔ Invitation • génération du QR sans service externe (25.759875ms)
+✔ Fiche privée accessible pendant toutes les phases et les attentes (1.303791ms)
+✔ Fermer masque la fenêtre et efface le contenu privé (1.353666ms)
+✔ Sans majorité absolue, Noël perd un point et les scores restent inchangés (0.311125ms)
+✔ La pénalité peut faire tomber Noël à zéro (0.085209ms)
+✔ Départ de l’hôte dans la salle et invalidation du jeton (2.653083ms)
+✔ Départ pendant le vote avant ou après confirmation (0.132708ms)
+✔ Départ sous le minimum sans gagnant (0.063916ms)
+✔ Départ pendant les déductions sans bloquer le classement (0.086667ms)
+✔ API locale • vote, scores, fermeture au dernier départ (7.351125ms)
+ℹ tests 24
 ℹ suites 0
-ℹ pass 19
+ℹ pass 24
 ℹ fail 0
 ℹ cancelled 0
 ℹ skipped 0
 ℹ todo 0
-ℹ duration_ms 144.656583
+ℹ duration_ms 196.368125

@@ -217,3 +217,21 @@ test('Départ pendant les déductions sans bloquer le classement', () => {
   assert.equal(r.table.length,3)
   assert.ok(r.table.every(p=>p.deduction===4))
 })
+
+test('API locale • vote, scores, fermeture au dernier départ', async () => {
+  const a = await api({ op: 'create', name: 'A' })
+  const code = a.state.code
+  const players = [a]
+  for (const name of ['B', 'C']) players.push(await api({ op: 'join', code, name }))
+  const act = (p, phase, round, value = true) => api({ op: 'act', code, token: p.token, action: { phase, round, value } })
+  await act(a, 'LOBBY', 0)
+  for (const p of players) await act(p, 'ROLE_REVEAL', 0)
+  for (const p of players) await act(p, 'VOTING', 1, 'B')
+  for (const { token } of players) {
+    const { state } = await api({ op: 'poll', code, token })
+    assert.equal(state.result.votes[1].count, 3)
+    assert.equal(state.me.score, data.c.points.initial + state.result.decision.consequences[state.me.role.objectif.id])
+    assert.ok((await api({ op: 'leave', code, token })).left)
+  }
+  assert.match((await api({ op: 'poll', code, token: a.token })).error, /expirée/)
+})

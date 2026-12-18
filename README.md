@@ -1,4 +1,4 @@
-# Lutinfluence • 0.1.2
+# Lutinfluence • 0.1.3
 **Tous pour Noël, chacun pour soi !**
 
 © 2026 NovyLand Games – Yvon Landry
@@ -16,15 +16,52 @@
 
 Si le port est occupé, lancez `PORT=8090 node serveur.js`. Si la connexion échoue, vérifiez le pare-feu, le Wi-Fi invité et le VPN.
 
-## Déploiement
+## Changements de la version 0.1.3
 
-Le serveur Node peut servir le jeu entier. Sur Internet, utilisez un service Node persistant avec HTTPS, une seule instance, démarrage par `npm start`, port donné par PORT. Laissez le paramètre serveur vide pour une origine commune. Réservez le prototype aux tests privés. Prévoyez une limitation des requêtes et de la création de salles avant une ouverture publique.
+Le site statique communique avec un Worker Cloudflare. Chaque code à six chiffres désigne un Durable Object avec stockage SQLite. Le Worker et Node partagent le même traitement des joueurs et le même moteur. Les règles, les contenus et les écrans restent identiques. Le dernier départ supprime la salle. Le mode local reste en mémoire.
 
-Pour GitHub Pages, hébergez d’abord ce même serveur en HTTPS. Dans data/config.json des **deux** copies, donnez à serveur l’origine HTTPS du service sans /api. Définissez ORIGIN sur le serveur à l’origine exacte du site Pages, sans le chemin du dépôt. Publiez index.html, css, js, data, images et vendor dans la racine publiée. Une modification des données demande le redémarrage du serveur et le rechargement des téléphones. GitHub Pages seul ne peut pas arbitrer la partie.
+## Préparer Cloudflare
+
+Depuis la racine du projet, avec Node.js 22.12+ ou 24 et npm, vérifiez la construction sans publier. Wrangler est un outil de développement, sans dépendance ajoutée au jeu.
+
+```sh
+npm test
+npx wrangler@4.158.0 deploy --dry-run
+npx wrangler@4.158.0 dev --local
+```
+
+La dernière commande lance une API locale de développement. Arrêtez-la avec Ctrl+C. Pour jouer directement sur le Wi-Fi, utilisez Lancer.command comme auparavant.
+
+## Mise en production après autorisation
+
+1. Vérifiez le compte, la disponibilité du nom `lutinfluence-api` et les identifiants des deux limites dans `wrangler.toml`. Conservez la migration SQLite v1 lors des mises à jour. Activez le sous-domaine workers.dev du compte au besoin.
+
+   ```sh
+   npx wrangler@4.158.0 login
+   npx wrangler@4.158.0 whoami
+   npx wrangler@4.158.0 deploy
+   ```
+
+2. Copiez l’origine HTTPS affichée par Wrangler dans le champ `serveur` du fichier `data/config.json` du site. Remplacez le sous-domaine de cet exemple par le vôtre.
+
+   ```json
+   "serveur": "https://lutinfluence-api.VOTRE-SOUS-DOMAINE.workers.dev"
+   ```
+
+   Le client ajoute `/api`. Une valeur vide appelle `/api` sur le site lui-même et nécessite donc un routage vers le Worker si le site est statique. Le serveur HTTP local ignore cette adresse distante. Seul le champ `serveur` est exclu de l’empreinte. Vous pouvez donc le modifier sans republier le Worker. Pour tout autre changement des données, terminez les parties avant de republier les deux côtés.
+
+3. Publiez `index.html` et les dossiers `css`, `js`, `data`, `images` et `vendor` sous [novyland.ca/LutinFluence/](https://novyland.ca/LutinFluence/). Le Worker accepte les requêtes du navigateur depuis `https://novyland.ca` sans chemin ni www. Le QR renvoie au site avec `?p=123456`, sans jeton privé.
+4. Rechargez le site sur trois téléphones. Créez une salle, rejoignez-la par QR et par lien, votez, puis rechargez un téléphone après son vote. Comparez les résultats et quittez tous la salle. L’ancien lien doit ensuite signaler une partie introuvable.
+
+## Limites et conservation
+
+- Les actions sont sauvegardées immédiatement. Les consultations authentifiées prolongent la salle avec une précision d’une minute. Une alarme nettoie les salles après environ quatre heures sans activité. Un navigateur qui continue à interroger la salle la maintient active.
+- Limites Cloudflare par adresse IP et par centre de données, approximatives sur 60 secondes, de 720 requêtes POST et 6 créations. Les téléphones sur un même Wi-Fi peuvent partager une IP. Les corps sont limités à 8 192 octets. CORS ne remplace pas les jetons de session.
+- SQLite est prévu pour le [forfait gratuit](https://developers.cloudflare.com/durable-objects/platform/pricing/). À huit joueurs pendant 30 minutes, comptez environ 13 100 consultations à 1,1 seconde d’intervalle, en plus des actions et prérequêtes. Surveillez les quotas du compte.
 
 ## Vérifications
 
-Exécutez `node --test` à la racine. [Résultats des 19 tests](docs/tests.txt). Les tests exercent le moteur, les vues, le QR et le gestionnaire HTTP en mémoire. L’ouverture du port a été refusée dans l’environnement de développement. La connexion réseau, la lecture du QR par caméra et le rendu sur Safari iOS et Chrome Android restent à valider.
+`npm test` exécute les [tests automatisés](docs/tests.txt) sans réseau. Les tests du Worker simulent les liaisons Cloudflare et recréent le Durable Object entre les requêtes. Le test de reprise a aussi été effectué avec deux processus successifs de workerd et une base SQLite locale. Les limites réelles du compte et les essais sur téléphones restent à vérifier.
 
 Essai manuel conseillé sur trois appareils ou plus. Vérifiez la lisibilité en portrait, le maintien d’un choix avant confirmation, le rechargement après vote, le retour après veille, le blocage des votes en double et les déductions simultanées. Vérifiez aussi un abandon collectif à zéro et une fin à sept.
 

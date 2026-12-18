@@ -1,7 +1,9 @@
 import { fingerprint } from './data-loader.js'
 let endpoint, version
 export function configure({ c, roles, events }) {
-  endpoint = c.serveur.replace(/\/$/, '') + '/api'
+  const remote = location.protocol === 'https:' && location.hostname !== 'localhost'
+  const base = remote ? c.serveur : ''
+  endpoint = base.replace(/\/$/, '') + '/api'
   version = fingerprint([c, roles, events])
 }
 export async function send(payload) {

@@ -1,6 +1,7 @@
+import { play as apply } from './server/play.js'
 import http from 'node:http'
 import { readFileSync } from 'node:fs'
-import { randomInt, randomBytes } from 'node:crypto'
+import { randomInt } from 'node:crypto'
 import { networkInterfaces } from 'node:os'
 import { files, validate, fingerprint } from './js/data-loader.js'
 import { Room } from './js/game-engine.js'
@@ -19,28 +20,15 @@ function play({ op, code, token, name, action, version }) {
   if (op === 'create') {
     do { code = String(randomInt(100000, 1000000)) } while (rooms.has(code))
     const room = new Room(data, code)
-    token = randomBytes(32).toString('hex')
-    const p = room.join(name, token)
+    const result = apply(room, { op, name })
     rooms.set(code, room)
-    return { token, state: room.view(p) }
+    return result
   }
   const room = rooms.get(code)
   if (!room) throw Error('Partie introuvable ou expirée')
-  if (op === 'join') {
-    token = randomBytes(32).toString('hex')
-    const p = room.join(name, token)
-    return { token, state: room.view(p) }
-  }
-  const p = room.players.find(q => q.token === token)
-  if (!p) throw Error('Session inconnue')
-  if (op === 'leave') {
-    room.leave(p)
-    if (!room.players.length) rooms.delete(code)
-    return { left: true }
-  }
-  p.seen = Date.now()
-  if (op === 'act') room.act(p, action)
-  return { state: room.view(p) }
+  const result = apply(room, { op, name, token, action })
+  if (!room.players.length) rooms.delete(code)
+  return result
 }
 const types = { html: 'text/html', js: 'text/javascript', css: 'text/css', json: 'application/json', png: 'image/png', webp: 'image/webp', jpg: 'image/jpeg', svg: 'image/svg+xml' }
 export const server = http.createServer(async (req, res) => {

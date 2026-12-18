@@ -43,7 +43,8 @@ export async function load() {
     catch (e) { throw Error(f + '.json • ' + e.message) }
   })))
 }
-export function fingerprint(raw) {
+export function fingerprint([{ serveur, ...config }, ...rest]) {
+  const raw = [config, ...rest]
   let n = 2166136261
   for (const ch of JSON.stringify(raw)) n = Math.imul(n ^ ch.codePointAt(0), 16777619)
   return n.toString(16)
