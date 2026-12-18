@@ -1,0 +1,114 @@
+[
+  {
+    "id": "bricolin",
+    "nom": "Bricolin",
+    "titre": "le maître des jouets",
+    "description": "Il entend un jouet grincer à trois ateliers de distance.",
+    "objectif": {
+      "id": "cadeaux",
+      "nom": "Cadeaux",
+      "description": "Maximiser la fabrication de cadeaux"
+    },
+    "image": "images/personnages/bricolin.webp",
+    "icone": "🎁",
+    "couleur": "#a32736"
+  },
+  {
+    "id": "biscotine",
+    "nom": "Biscotine",
+    "titre": "la gourmande",
+    "description": "Elle garde toujours un biscuit de secours dans son bonnet.",
+    "objectif": {
+      "id": "gourmandises",
+      "nom": "Gourmandises",
+      "description": "Accumuler des gourmandises"
+    },
+    "image": "images/personnages/biscotine.webp",
+    "icone": "🍪",
+    "couleur": "#955324"
+  },
+  {
+    "id": "gripsou",
+    "nom": "Gripsou",
+    "titre": "le trésorier",
+    "description": "Il recompte même les sous en chocolat.",
+    "objectif": {
+      "id": "economies",
+      "nom": "Économies",
+      "description": "Maximiser les économies"
+    },
+    "image": "images/personnages/gripsou.webp",
+    "icone": "🪙",
+    "couleur": "#82620b"
+  },
+  {
+    "id": "flocon",
+    "nom": "Flocon",
+    "titre": "la protectrice des rennes",
+    "description": "Elle reconnaît chaque renne au bruit de ses sabots.",
+    "objectif": {
+      "id": "rennes",
+      "nom": "Rennes",
+      "description": "Maximiser le bien-être des rennes"
+    },
+    "image": "images/personnages/flocon.webp",
+    "icone": "🦌",
+    "couleur": "#006559"
+  },
+  {
+    "id": "ronflutin",
+    "nom": "Ronflutin",
+    "titre": "le paresseux",
+    "description": "Il négocie les yeux fermés.",
+    "objectif": {
+      "id": "repos",
+      "nom": "Repos",
+      "description": "Maximiser le temps de repos"
+    },
+    "image": "images/personnages/ronflutin.webp",
+    "icone": "💤",
+    "couleur": "#524793"
+  },
+  {
+    "id": "guirlandine",
+    "nom": "Guirlandine",
+    "titre": "la décoratrice",
+    "description": "Elle pose des rubans jusque sur les poignées de porte.",
+    "objectif": {
+      "id": "decorations",
+      "nom": "Décorations",
+      "description": "Maximiser les décorations"
+    },
+    "image": "images/personnages/guirlandine.webp",
+    "icone": "🎀",
+    "couleur": "#b33967"
+  },
+  {
+    "id": "festibulle",
+    "nom": "Festibulle",
+    "titre": "le fêtard",
+    "description": "Il a déjà réservé la salle pour le prochain bal.",
+    "objectif": {
+      "id": "festivites",
+      "nom": "Festivités",
+      "description": "Maximiser les festivités"
+    },
+    "image": "images/personnages/festibulle.webp",
+    "icone": "🎉",
+    "couleur": "#9d4515"
+  },
+  {
+    "id": "inventin",
+    "nom": "Inventin",
+    "titre": "le bricoleur de génie",
+    "description": "Il a inventé une machine à retrouver ses outils.",
+    "objectif": {
+      "id": "inventions",
+      "nom": "Inventions",
+      "description": "Maximiser les inventions"
+    },
+    "image": "images/personnages/inventin.webp",
+    "icone": "⚙️",
+    "couleur": "#185887"
+  }
+]

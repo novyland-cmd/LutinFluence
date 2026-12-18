@@ -1,0 +1,1502 @@
+[
+  {
+    "id": "EVT-001",
+    "titre": "Le traîneau fissuré",
+    "impactInitial": -2,
+    "categorie": "problematique",
+    "image": "images/evenements/evt-001.webp",
+    "icone": "🛷",
+    "description": "Une inspection révèle une fissure importante sous le traîneau du père Noël.",
+    "decisions": [
+      {
+        "id": "A",
+        "titre": "Acheter un nouveau traîneau",
+        "description": "Commander immédiatement un traîneau neuf.",
+        "sauvegardeNoel": 4,
+        "consequences": {
+          "cadeaux": 0,
+          "gourmandises": 0,
+          "economies": -3,
+          "rennes": 2,
+          "repos": 2,
+          "decorations": 1,
+          "festivites": 0,
+          "inventions": -1
+        }
+      },
+      {
+        "id": "B",
+        "titre": "Recycler des jouets",
+        "description": "Utiliser les pièces de vieux jouets pour réparer le traîneau.",
+        "sauvegardeNoel": 3,
+        "consequences": {
+          "cadeaux": -3,
+          "gourmandises": 0,
+          "economies": 2,
+          "rennes": 0,
+          "repos": -2,
+          "decorations": 0,
+          "festivites": 0,
+          "inventions": 1
+        }
+      },
+      {
+        "id": "C",
+        "titre": "Inventer un nouveau traîneau",
+        "description": "Confier la conception d'un traîneau expérimental aux inventeurs.",
+        "sauvegardeNoel": 2,
+        "consequences": {
+          "cadeaux": 0,
+          "gourmandises": 0,
+          "economies": -1,
+          "rennes": 1,
+          "repos": -2,
+          "decorations": 0,
+          "festivites": 0,
+          "inventions": 3
+        }
+      },
+      {
+        "id": "D",
+        "titre": "Utiliser davantage de rennes",
+        "description": "Ajouter des rennes pour compenser les problèmes du traîneau.",
+        "sauvegardeNoel": 1,
+        "consequences": {
+          "cadeaux": 2,
+          "gourmandises": 0,
+          "economies": 2,
+          "rennes": -3,
+          "repos": 0,
+          "decorations": 0,
+          "festivites": 0,
+          "inventions": -1
+        }
+      }
+    ]
+  },
+  {
+    "id": "EVT-002",
+    "titre": "Rodolphe a le nez éteint",
+    "impactInitial": -2,
+    "categorie": "problematique",
+    "image": "images/evenements/evt-002.webp",
+    "icone": "🦌",
+    "description": "La piste disparaît dans le brouillard. Rodolphe éternue des étincelles.",
+    "decisions": [
+      {
+        "id": "A",
+        "titre": "Phare frontal",
+        "description": "Monter une lampe sur le harnais.",
+        "sauvegardeNoel": 3,
+        "consequences": {
+          "cadeaux": 0,
+          "gourmandises": 0,
+          "economies": -1,
+          "rennes": 2,
+          "repos": -1,
+          "decorations": 0,
+          "festivites": 0,
+          "inventions": 2
+        }
+      },
+      {
+        "id": "B",
+        "titre": "Sirop de miel",
+        "description": "Vider la réserve de miel pour soigner son rhume.",
+        "sauvegardeNoel": 2,
+        "consequences": {
+          "cadeaux": -1,
+          "gourmandises": 2,
+          "economies": -1,
+          "rennes": 2,
+          "repos": 0,
+          "decorations": 0,
+          "festivites": 0,
+          "inventions": 0
+        }
+      },
+      {
+        "id": "C",
+        "titre": "Défilé lumineux",
+        "description": "Ouvrir la route avec des guirlandes.",
+        "sauvegardeNoel": 1,
+        "consequences": {
+          "cadeaux": 0,
+          "gourmandises": 0,
+          "economies": 0,
+          "rennes": -2,
+          "repos": -1,
+          "decorations": 3,
+          "festivites": 3,
+          "inventions": 0
+        }
+      },
+      {
+        "id": "D",
+        "titre": "Nuit tranquille",
+        "description": "Attendre que la brume se lève.",
+        "sauvegardeNoel": 0,
+        "consequences": {
+          "cadeaux": 0,
+          "gourmandises": 0,
+          "economies": 2,
+          "rennes": 0,
+          "repos": 2,
+          "decorations": -2,
+          "festivites": 0,
+          "inventions": -2
+        }
+      }
+    ]
+  },
+  {
+    "id": "EVT-003",
+    "titre": "La grève des lutins",
+    "impactInitial": -3,
+    "categorie": "problematique",
+    "image": "images/evenements/evt-003.webp",
+    "icone": "📢",
+    "description": "Les lutins bloquent les portes de la fabrique depuis le quatrième quart de nuit.",
+    "decisions": [
+      {
+        "id": "A",
+        "titre": "Congé payé",
+        "description": "Accorder un congé et organiser un bal de retour.",
+        "sauvegardeNoel": 4,
+        "consequences": {
+          "cadeaux": -1,
+          "gourmandises": 0,
+          "economies": -1,
+          "rennes": 0,
+          "repos": 3,
+          "decorations": 0,
+          "festivites": 2,
+          "inventions": 0
+        }
+      },
+      {
+        "id": "B",
+        "titre": "Prime au biscuit",
+        "description": "Récompenser chaque paquet terminé.",
+        "sauvegardeNoel": 2,
+        "consequences": {
+          "cadeaux": 3,
+          "gourmandises": 2,
+          "economies": -1,
+          "rennes": 0,
+          "repos": -1,
+          "decorations": 0,
+          "festivites": 0,
+          "inventions": 0
+        }
+      },
+      {
+        "id": "C",
+        "titre": "Bras mécaniques",
+        "description": "Automatiser la chaîne en pleine nuit.",
+        "sauvegardeNoel": 1,
+        "consequences": {
+          "cadeaux": 0,
+          "gourmandises": 0,
+          "economies": 2,
+          "rennes": 0,
+          "repos": -1,
+          "decorations": 0,
+          "festivites": -3,
+          "inventions": 2
+        }
+      },
+      {
+        "id": "D",
+        "titre": "Piquet décoré",
+        "description": "Confier les banderoles aux soigneurs des rennes.",
+        "sauvegardeNoel": 0,
+        "consequences": {
+          "cadeaux": -1,
+          "gourmandises": 0,
+          "economies": 0,
+          "rennes": 2,
+          "repos": 0,
+          "decorations": 2,
+          "festivites": 0,
+          "inventions": -2
+        }
+      }
+    ]
+  },
+  {
+    "id": "EVT-004",
+    "titre": "La commande oubliée",
+    "impactInitial": -2,
+    "categorie": "problematique",
+    "image": "images/evenements/evt-004.webp",
+    "icone": "📮",
+    "description": "Un sac de lettres vient de dégeler derrière le poêle.",
+    "decisions": [
+      {
+        "id": "A",
+        "titre": "Atelier express",
+        "description": "Construire une chaîne de montage de nuit.",
+        "sauvegardeNoel": 3,
+        "consequences": {
+          "cadeaux": 3,
+          "gourmandises": 0,
+          "economies": -1,
+          "rennes": 0,
+          "repos": -1,
+          "decorations": 0,
+          "festivites": 0,
+          "inventions": 2
+        }
+      },
+      {
+        "id": "B",
+        "titre": "Cornets surprises",
+        "description": "Emballer des friandises et les livrer à part.",
+        "sauvegardeNoel": 2,
+        "consequences": {
+          "cadeaux": -1,
+          "gourmandises": 3,
+          "economies": 0,
+          "rennes": -1,
+          "repos": 0,
+          "decorations": 2,
+          "festivites": 0,
+          "inventions": 0
+        }
+      },
+      {
+        "id": "C",
+        "titre": "Spectacle collectif",
+        "description": "Offrir un concert gratuit sur la place nue.",
+        "sauvegardeNoel": 1,
+        "consequences": {
+          "cadeaux": 0,
+          "gourmandises": -2,
+          "economies": 2,
+          "rennes": 0,
+          "repos": 0,
+          "decorations": -2,
+          "festivites": 2,
+          "inventions": 0
+        }
+      },
+      {
+        "id": "D",
+        "titre": "Report au matin",
+        "description": "Reporter la production et ménager les attelages.",
+        "sauvegardeNoel": 0,
+        "consequences": {
+          "cadeaux": -1,
+          "gourmandises": 0,
+          "economies": 0,
+          "rennes": 2,
+          "repos": 3,
+          "decorations": 0,
+          "festivites": 0,
+          "inventions": -2
+        }
+      }
+    ]
+  },
+  {
+    "id": "EVT-005",
+    "titre": "La panne électrique",
+    "impactInitial": -2,
+    "categorie": "problematique",
+    "image": "images/evenements/evt-005.webp",
+    "icone": "💡",
+    "description": "La guirlande du maire a fait sauter les fusibles de tout le village.",
+    "decisions": [
+      {
+        "id": "A",
+        "titre": "Dynamo à pédales",
+        "description": "Produire du courant à tour de rôle sans rallumer le sapin.",
+        "sauvegardeNoel": 3,
+        "consequences": {
+          "cadeaux": 0,
+          "gourmandises": 0,
+          "economies": 2,
+          "rennes": 0,
+          "repos": -1,
+          "decorations": -2,
+          "festivites": 0,
+          "inventions": 2
+        }
+      },
+      {
+        "id": "B",
+        "titre": "Génératrice",
+        "description": "Louer une génératrice livrée en traîneau.",
+        "sauvegardeNoel": 2,
+        "consequences": {
+          "cadeaux": 3,
+          "gourmandises": 0,
+          "economies": -1,
+          "rennes": -1,
+          "repos": 0,
+          "decorations": 2,
+          "festivites": 0,
+          "inventions": 0
+        }
+      },
+      {
+        "id": "C",
+        "titre": "Veillée aux bougies",
+        "description": "Servir des biscuits en attendant le courant.",
+        "sauvegardeNoel": 1,
+        "consequences": {
+          "cadeaux": -1,
+          "gourmandises": 3,
+          "economies": 0,
+          "rennes": 0,
+          "repos": 0,
+          "decorations": 0,
+          "festivites": 2,
+          "inventions": -2
+        }
+      },
+      {
+        "id": "D",
+        "titre": "Dortoir chaud",
+        "description": "Isoler les écuries avec les tentures de la cuisine.",
+        "sauvegardeNoel": 0,
+        "consequences": {
+          "cadeaux": 0,
+          "gourmandises": -2,
+          "economies": 0,
+          "rennes": 2,
+          "repos": 3,
+          "decorations": -2,
+          "festivites": 0,
+          "inventions": 0
+        }
+      }
+    ]
+  },
+  {
+    "id": "EVT-006",
+    "titre": "La pénurie de chocolat",
+    "impactInitial": -1,
+    "categorie": "problematique",
+    "image": "images/evenements/evt-006.webp",
+    "icone": "🍫",
+    "description": "Il reste une seule tablette pour remplir cent bas de Noël.",
+    "decisions": [
+      {
+        "id": "A",
+        "titre": "Caramel maison",
+        "description": "Acheter de la crème et cuisiner toute la nuit.",
+        "sauvegardeNoel": 2,
+        "consequences": {
+          "cadeaux": 3,
+          "gourmandises": 3,
+          "economies": -1,
+          "rennes": 0,
+          "repos": -1,
+          "decorations": 0,
+          "festivites": 0,
+          "inventions": 0
+        }
+      },
+      {
+        "id": "B",
+        "titre": "Papier parfumé",
+        "description": "Transformer les emballages en rubans odorants.",
+        "sauvegardeNoel": 1,
+        "consequences": {
+          "cadeaux": -1,
+          "gourmandises": -2,
+          "economies": 0,
+          "rennes": 0,
+          "repos": 0,
+          "decorations": 3,
+          "festivites": 0,
+          "inventions": 2
+        }
+      },
+      {
+        "id": "C",
+        "titre": "Carottes locales",
+        "description": "Partager le potager des rennes sans organiser de banquet.",
+        "sauvegardeNoel": 0,
+        "consequences": {
+          "cadeaux": 0,
+          "gourmandises": -2,
+          "economies": 2,
+          "rennes": 2,
+          "repos": 0,
+          "decorations": 0,
+          "festivites": -3,
+          "inventions": 0
+        }
+      },
+      {
+        "id": "D",
+        "titre": "Dégustation privée",
+        "description": "Fêter la pause dans la grange des rennes.",
+        "sauvegardeNoel": -1,
+        "consequences": {
+          "cadeaux": 0,
+          "gourmandises": 0,
+          "economies": 0,
+          "rennes": -2,
+          "repos": 2,
+          "decorations": -2,
+          "festivites": 3,
+          "inventions": 0
+        }
+      }
+    ]
+  },
+  {
+    "id": "EVT-007",
+    "titre": "La tempête du siècle",
+    "impactInitial": -3,
+    "categorie": "problematique",
+    "image": "images/evenements/evt-007.webp",
+    "icone": "🌨️",
+    "description": "Des congères bloquent les portes et le départ approche.",
+    "decisions": [
+      {
+        "id": "A",
+        "titre": "Chasse-neige",
+        "description": "Louer un moteur et déblayer les enclos de nuit.",
+        "sauvegardeNoel": 4,
+        "consequences": {
+          "cadeaux": 0,
+          "gourmandises": 0,
+          "economies": -1,
+          "rennes": 2,
+          "repos": -1,
+          "decorations": 0,
+          "festivites": 0,
+          "inventions": 2
+        }
+      },
+      {
+        "id": "B",
+        "titre": "Tunnel de paquets",
+        "description": "Guider les rennes entre les cadeaux et les fanions.",
+        "sauvegardeNoel": 3,
+        "consequences": {
+          "cadeaux": 3,
+          "gourmandises": -2,
+          "economies": 0,
+          "rennes": -2,
+          "repos": 0,
+          "decorations": 2,
+          "festivites": 0,
+          "inventions": 0
+        }
+      },
+      {
+        "id": "C",
+        "titre": "Chocolat chaud",
+        "description": "Annuler le concert et attendre au chaud.",
+        "sauvegardeNoel": 1,
+        "consequences": {
+          "cadeaux": -1,
+          "gourmandises": 3,
+          "economies": 0,
+          "rennes": 0,
+          "repos": 2,
+          "decorations": 0,
+          "festivites": -2,
+          "inventions": 0
+        }
+      },
+      {
+        "id": "D",
+        "titre": "Corvée en chanson",
+        "description": "Démonter les décors pour fabriquer des pelles.",
+        "sauvegardeNoel": 0,
+        "consequences": {
+          "cadeaux": 0,
+          "gourmandises": 0,
+          "economies": 2,
+          "rennes": 0,
+          "repos": 0,
+          "decorations": -2,
+          "festivites": 3,
+          "inventions": -2
+        }
+      }
+    ]
+  },
+  {
+    "id": "EVT-008",
+    "titre": "L'invasion des souris",
+    "impactInitial": -1,
+    "categorie": "problematique",
+    "image": "images/evenements/evt-008.webp",
+    "icone": "🐭",
+    "description": "Des souris ont élu domicile dans les boîtes de sablés.",
+    "decisions": [
+      {
+        "id": "A",
+        "titre": "Refuge gourmand",
+        "description": "Aménager une annexe chauffée loin des écuries.",
+        "sauvegardeNoel": 2,
+        "consequences": {
+          "cadeaux": 0,
+          "gourmandises": 2,
+          "economies": -2,
+          "rennes": 2,
+          "repos": 0,
+          "decorations": -2,
+          "festivites": 0,
+          "inventions": 0
+        }
+      },
+      {
+        "id": "B",
+        "titre": "Pièges à ressort",
+        "description": "Surveiller les appâts pour protéger les jouets.",
+        "sauvegardeNoel": 1,
+        "consequences": {
+          "cadeaux": 3,
+          "gourmandises": -2,
+          "economies": 0,
+          "rennes": 0,
+          "repos": -2,
+          "decorations": 0,
+          "festivites": 0,
+          "inventions": 2
+        }
+      },
+      {
+        "id": "C",
+        "titre": "Souris de cirque",
+        "description": "Les attirer au manège des rennes avec les biscuits.",
+        "sauvegardeNoel": 0,
+        "consequences": {
+          "cadeaux": 0,
+          "gourmandises": -2,
+          "economies": 2,
+          "rennes": -1,
+          "repos": 0,
+          "decorations": 0,
+          "festivites": 2,
+          "inventions": 0
+        }
+      },
+      {
+        "id": "D",
+        "titre": "Nichoirs de Noël",
+        "description": "Recycler les prototypes en maisons décoratives.",
+        "sauvegardeNoel": -1,
+        "consequences": {
+          "cadeaux": -2,
+          "gourmandises": 0,
+          "economies": 0,
+          "rennes": 0,
+          "repos": 2,
+          "decorations": 3,
+          "festivites": 0,
+          "inventions": -2
+        }
+      }
+    ]
+  },
+  {
+    "id": "EVT-009",
+    "titre": "Le prototype incontrôlable",
+    "impactInitial": -2,
+    "categorie": "problematique",
+    "image": "images/evenements/evt-009.webp",
+    "icone": "🤖",
+    "description": "Le robot emballeur vient de ficeler le maire et fonce vers la sortie.",
+    "decisions": [
+      {
+        "id": "A",
+        "titre": "Reprogrammation",
+        "description": "Rappeler les ingénieurs en urgence.",
+        "sauvegardeNoel": 3,
+        "consequences": {
+          "cadeaux": 3,
+          "gourmandises": 0,
+          "economies": -1,
+          "rennes": 0,
+          "repos": -2,
+          "decorations": 0,
+          "festivites": 0,
+          "inventions": 2
+        }
+      },
+      {
+        "id": "B",
+        "titre": "Filet de rubans",
+        "description": "Protéger les écuries avec les rubans des confiseries.",
+        "sauvegardeNoel": 2,
+        "consequences": {
+          "cadeaux": 0,
+          "gourmandises": -2,
+          "economies": 0,
+          "rennes": 2,
+          "repos": 0,
+          "decorations": 2,
+          "festivites": 0,
+          "inventions": -2
+        }
+      },
+      {
+        "id": "C",
+        "titre": "Débrancher la chaîne",
+        "description": "Arrêter la production et rentrer dormir.",
+        "sauvegardeNoel": 1,
+        "consequences": {
+          "cadeaux": -2,
+          "gourmandises": 0,
+          "economies": 3,
+          "rennes": 0,
+          "repos": 2,
+          "decorations": 0,
+          "festivites": -2,
+          "inventions": 0
+        }
+      },
+      {
+        "id": "D",
+        "titre": "Parade de bonbons",
+        "description": "Détourner le robot vers la piste des rennes.",
+        "sauvegardeNoel": 0,
+        "consequences": {
+          "cadeaux": 0,
+          "gourmandises": 2,
+          "economies": 0,
+          "rennes": -1,
+          "repos": 0,
+          "decorations": -2,
+          "festivites": 3,
+          "inventions": 0
+        }
+      }
+    ]
+  },
+  {
+    "id": "EVT-010",
+    "titre": "Les rennes en cavale",
+    "impactInitial": -2,
+    "categorie": "problematique",
+    "image": "images/evenements/evt-010.webp",
+    "icone": "🐾",
+    "description": "Une barrière ouverte et huit traces dans la neige. Où est passé le troupeau ?",
+    "decisions": [
+      {
+        "id": "A",
+        "titre": "Piste en sucre",
+        "description": "Acheter des pommes et patrouiller toute la nuit.",
+        "sauvegardeNoel": 3,
+        "consequences": {
+          "cadeaux": 0,
+          "gourmandises": 2,
+          "economies": -2,
+          "rennes": 2,
+          "repos": -1,
+          "decorations": 0,
+          "festivites": 0,
+          "inventions": 0
+        }
+      },
+      {
+        "id": "B",
+        "titre": "Balises lumineuses",
+        "description": "Convertir les jouets de la fête en balises.",
+        "sauvegardeNoel": 2,
+        "consequences": {
+          "cadeaux": -1,
+          "gourmandises": 0,
+          "economies": 0,
+          "rennes": 0,
+          "repos": 0,
+          "decorations": 2,
+          "festivites": -2,
+          "inventions": 3
+        }
+      },
+      {
+        "id": "C",
+        "titre": "Appel en musique",
+        "description": "Emprunter les cloches du sapin pour faire du bruit.",
+        "sauvegardeNoel": 1,
+        "consequences": {
+          "cadeaux": 0,
+          "gourmandises": 0,
+          "economies": 2,
+          "rennes": -2,
+          "repos": 0,
+          "decorations": -2,
+          "festivites": 3,
+          "inventions": 0
+        }
+      },
+      {
+        "id": "D",
+        "titre": "Retour spontané",
+        "description": "Préparer les sacs tranquillement et attendre.",
+        "sauvegardeNoel": 0,
+        "consequences": {
+          "cadeaux": 2,
+          "gourmandises": -2,
+          "economies": 0,
+          "rennes": 0,
+          "repos": 3,
+          "decorations": 0,
+          "festivites": 0,
+          "inventions": -1
+        }
+      }
+    ]
+  },
+  {
+    "id": "EVT-011",
+    "titre": "Le sapin catastrophique",
+    "impactInitial": -2,
+    "categorie": "problematique",
+    "image": "images/evenements/evt-011.webp",
+    "icone": "🎄",
+    "description": "Le grand sapin penche dangereusement au-dessus des invités.",
+    "decisions": [
+      {
+        "id": "A",
+        "titre": "Grue de fête",
+        "description": "Louer une grue pour sauver le réveillon.",
+        "sauvegardeNoel": 3,
+        "consequences": {
+          "cadeaux": 0,
+          "gourmandises": 0,
+          "economies": -2,
+          "rennes": 0,
+          "repos": -1,
+          "decorations": 3,
+          "festivites": 2,
+          "inventions": 0
+        }
+      },
+      {
+        "id": "B",
+        "titre": "Support articulé",
+        "description": "Recycler des trains miniatures pour dégager les rennes.",
+        "sauvegardeNoel": 2,
+        "consequences": {
+          "cadeaux": -2,
+          "gourmandises": 0,
+          "economies": 0,
+          "rennes": 2,
+          "repos": 0,
+          "decorations": -1,
+          "festivites": 0,
+          "inventions": 3
+        }
+      },
+      {
+        "id": "C",
+        "titre": "Sapin en biscuits",
+        "description": "Remplacer le spectacle par une recette bon marché.",
+        "sauvegardeNoel": 1,
+        "consequences": {
+          "cadeaux": 0,
+          "gourmandises": 3,
+          "economies": 2,
+          "rennes": 0,
+          "repos": 0,
+          "decorations": 0,
+          "festivites": -2,
+          "inventions": -1
+        }
+      },
+      {
+        "id": "D",
+        "titre": "Salle de repli",
+        "description": "Entreposer les cadeaux dans la grange et aller dormir.",
+        "sauvegardeNoel": 0,
+        "consequences": {
+          "cadeaux": 2,
+          "gourmandises": -1,
+          "economies": 0,
+          "rennes": -2,
+          "repos": 3,
+          "decorations": 0,
+          "festivites": 0,
+          "inventions": 0
+        }
+      }
+    ]
+  },
+  {
+    "id": "EVT-012",
+    "titre": "Le père Noël a perdu sa voix",
+    "impactInitial": -1,
+    "categorie": "problematique",
+    "image": "images/evenements/evt-012.webp",
+    "icone": "🎅",
+    "description": "Le père Noël ne peut plus donner le signal du départ.",
+    "decisions": [
+      {
+        "id": "A",
+        "titre": "Tisane de luxe",
+        "description": "Annuler le récital et commander du miel rare.",
+        "sauvegardeNoel": 2,
+        "consequences": {
+          "cadeaux": 0,
+          "gourmandises": 3,
+          "economies": -1,
+          "rennes": 0,
+          "repos": 2,
+          "decorations": 0,
+          "festivites": -2,
+          "inventions": 0
+        }
+      },
+      {
+        "id": "B",
+        "titre": "Porte-voix musical",
+        "description": "Tester une sirène toute la nuit près des écuries.",
+        "sauvegardeNoel": 1,
+        "consequences": {
+          "cadeaux": 0,
+          "gourmandises": 0,
+          "economies": 0,
+          "rennes": -2,
+          "repos": -1,
+          "decorations": 0,
+          "festivites": 2,
+          "inventions": 3
+        }
+      },
+      {
+        "id": "C",
+        "titre": "Drapeaux",
+        "description": "Recycler les emballages en fanions de signalisation.",
+        "sauvegardeNoel": 0,
+        "consequences": {
+          "cadeaux": -2,
+          "gourmandises": -1,
+          "economies": 2,
+          "rennes": 0,
+          "repos": 0,
+          "decorations": 3,
+          "festivites": 0,
+          "inventions": 0
+        }
+      },
+      {
+        "id": "D",
+        "titre": "Départ au pas",
+        "description": "Laisser les rennes guider les sacs sans signaux.",
+        "sauvegardeNoel": -1,
+        "consequences": {
+          "cadeaux": 2,
+          "gourmandises": 0,
+          "economies": 0,
+          "rennes": 2,
+          "repos": 0,
+          "decorations": -1,
+          "festivites": 0,
+          "inventions": -2
+        }
+      }
+    ]
+  },
+  {
+    "id": "EVT-013",
+    "titre": "Un surplus budgétaire",
+    "impactInitial": 0,
+    "categorie": "opportunite",
+    "image": "images/evenements/evt-013.webp",
+    "icone": "💰",
+    "description": "Une erreur de virgule libère un petit trésor.",
+    "decisions": [
+      {
+        "id": "A",
+        "titre": "Traîneau renforcé",
+        "description": "Investir le fonds du bal dans un véhicule plus spacieux.",
+        "sauvegardeNoel": 2,
+        "consequences": {
+          "cadeaux": 3,
+          "gourmandises": 0,
+          "economies": -2,
+          "rennes": 2,
+          "repos": 0,
+          "decorations": 0,
+          "festivites": -2,
+          "inventions": 0
+        }
+      },
+      {
+        "id": "B",
+        "titre": "Enseignes animées",
+        "description": "Transformer la cuisine en laboratoire de nuit.",
+        "sauvegardeNoel": 1,
+        "consequences": {
+          "cadeaux": 0,
+          "gourmandises": -1,
+          "economies": 0,
+          "rennes": 0,
+          "repos": -2,
+          "decorations": 2,
+          "festivites": 0,
+          "inventions": 3
+        }
+      },
+      {
+        "id": "C",
+        "titre": "Fonds de réserve",
+        "description": "Geler les travaux et libérer les équipes.",
+        "sauvegardeNoel": 0,
+        "consequences": {
+          "cadeaux": 0,
+          "gourmandises": 0,
+          "economies": 3,
+          "rennes": 0,
+          "repos": 2,
+          "decorations": -2,
+          "festivites": 0,
+          "inventions": -1
+        }
+      },
+      {
+        "id": "D",
+        "titre": "Réveillon royal",
+        "description": "Envoyer les attelages chercher un festin.",
+        "sauvegardeNoel": -1,
+        "consequences": {
+          "cadeaux": -1,
+          "gourmandises": 2,
+          "economies": 0,
+          "rennes": -2,
+          "repos": 0,
+          "decorations": 0,
+          "festivites": 3,
+          "inventions": 0
+        }
+      }
+    ]
+  },
+  {
+    "id": "EVT-014",
+    "titre": "Le marchand ambulant",
+    "impactInitial": 0,
+    "categorie": "opportunite",
+    "image": "images/evenements/evt-014.webp",
+    "icone": "🛒",
+    "description": "Un colporteur accepte le troc avant de repartir vers le sud.",
+    "decisions": [
+      {
+        "id": "A",
+        "titre": "Harnais chauffants",
+        "description": "Échanger les lumières et payer la différence.",
+        "sauvegardeNoel": 2,
+        "consequences": {
+          "cadeaux": 0,
+          "gourmandises": 0,
+          "economies": -1,
+          "rennes": 3,
+          "repos": 0,
+          "decorations": -2,
+          "festivites": 0,
+          "inventions": 2
+        }
+      },
+      {
+        "id": "B",
+        "titre": "Bonbons brillants",
+        "description": "Emballer les sucreries à la main au lieu des jouets.",
+        "sauvegardeNoel": 1,
+        "consequences": {
+          "cadeaux": -2,
+          "gourmandises": 3,
+          "economies": 0,
+          "rennes": 0,
+          "repos": -1,
+          "decorations": 2,
+          "festivites": 0,
+          "inventions": 0
+        }
+      },
+      {
+        "id": "C",
+        "titre": "Jouets en gros",
+        "description": "Troquer les provisions du bal contre des poupées.",
+        "sauvegardeNoel": 0,
+        "consequences": {
+          "cadeaux": 2,
+          "gourmandises": -1,
+          "economies": 3,
+          "rennes": 0,
+          "repos": 0,
+          "decorations": 0,
+          "festivites": -2,
+          "inventions": 0
+        }
+      },
+      {
+        "id": "D",
+        "titre": "Spectacle itinérant",
+        "description": "Faire une pause pendant que les rennes tirent la scène.",
+        "sauvegardeNoel": -1,
+        "consequences": {
+          "cadeaux": 0,
+          "gourmandises": 0,
+          "economies": 0,
+          "rennes": -1,
+          "repos": 3,
+          "decorations": 0,
+          "festivites": 2,
+          "inventions": -2
+        }
+      }
+    ]
+  },
+  {
+    "id": "EVT-015",
+    "titre": "Une heure d'avance",
+    "impactInitial": 0,
+    "categorie": "opportunite",
+    "image": "images/evenements/evt-015.webp",
+    "icone": "⏰",
+    "description": "La dernière boîte est prête soixante minutes plus tôt.",
+    "decisions": [
+      {
+        "id": "A",
+        "titre": "Série limitée",
+        "description": "Tester de nouveaux jouets et charger un sac supplémentaire.",
+        "sauvegardeNoel": 2,
+        "consequences": {
+          "cadeaux": 3,
+          "gourmandises": 0,
+          "economies": 0,
+          "rennes": -1,
+          "repos": -2,
+          "decorations": 0,
+          "festivites": 0,
+          "inventions": 2
+        }
+      },
+      {
+        "id": "B",
+        "titre": "Pause générale",
+        "description": "Annuler le goûter dansant pour laisser dormir le village.",
+        "sauvegardeNoel": 1,
+        "consequences": {
+          "cadeaux": 0,
+          "gourmandises": -2,
+          "economies": 0,
+          "rennes": 3,
+          "repos": 2,
+          "decorations": 0,
+          "festivites": -2,
+          "inventions": 0
+        }
+      },
+      {
+        "id": "C",
+        "titre": "Origami économique",
+        "description": "Plier les plans des prototypes en étoiles.",
+        "sauvegardeNoel": 0,
+        "consequences": {
+          "cadeaux": -1,
+          "gourmandises": 0,
+          "economies": 2,
+          "rennes": 0,
+          "repos": 0,
+          "decorations": 3,
+          "festivites": 0,
+          "inventions": -2
+        }
+      },
+      {
+        "id": "D",
+        "titre": "Buffet improvisé",
+        "description": "Acheter des gâteaux et débarrasser la salle des décorations.",
+        "sauvegardeNoel": -1,
+        "consequences": {
+          "cadeaux": 0,
+          "gourmandises": 2,
+          "economies": -2,
+          "rennes": 0,
+          "repos": 0,
+          "decorations": -1,
+          "festivites": 3,
+          "inventions": 0
+        }
+      }
+    ]
+  },
+  {
+    "id": "EVT-016",
+    "titre": "Le concours du père Noël",
+    "impactInitial": 0,
+    "categorie": "opportunite",
+    "image": "images/evenements/evt-016.webp",
+    "icone": "🏆",
+    "description": "Le père Noël offre une médaille au projet le plus mémorable.",
+    "decisions": [
+      {
+        "id": "A",
+        "titre": "Vitrine géante",
+        "description": "Exposer les jouets dans une vitrine montée de nuit.",
+        "sauvegardeNoel": 2,
+        "consequences": {
+          "cadeaux": 2,
+          "gourmandises": 0,
+          "economies": -1,
+          "rennes": 0,
+          "repos": -2,
+          "decorations": 3,
+          "festivites": 0,
+          "inventions": 0
+        }
+      },
+      {
+        "id": "B",
+        "titre": "Ballet des rennes",
+        "description": "Transformer la salle du banquet en patinoire.",
+        "sauvegardeNoel": 1,
+        "consequences": {
+          "cadeaux": 0,
+          "gourmandises": -2,
+          "economies": 0,
+          "rennes": 3,
+          "repos": 0,
+          "decorations": -1,
+          "festivites": 2,
+          "inventions": 0
+        }
+      },
+      {
+        "id": "C",
+        "titre": "Biscuit volant",
+        "description": "Tester des biscuits à hélice sur la piste de livraison.",
+        "sauvegardeNoel": 0,
+        "consequences": {
+          "cadeaux": -1,
+          "gourmandises": 2,
+          "economies": 0,
+          "rennes": -2,
+          "repos": 0,
+          "decorations": 0,
+          "festivites": 0,
+          "inventions": 3
+        }
+      },
+      {
+        "id": "D",
+        "titre": "Prix du silence",
+        "description": "Récompenser la sieste et fermer la scène.",
+        "sauvegardeNoel": -1,
+        "consequences": {
+          "cadeaux": 0,
+          "gourmandises": 0,
+          "economies": 3,
+          "rennes": 0,
+          "repos": 2,
+          "decorations": 0,
+          "festivites": -2,
+          "inventions": -1
+        }
+      }
+    ]
+  },
+  {
+    "id": "EVT-017",
+    "titre": "Un entrepôt abandonné",
+    "impactInitial": 0,
+    "categorie": "opportunite",
+    "image": "images/evenements/evt-017.webp",
+    "icone": "🏚️",
+    "description": "Un vieux hangar ouvre ses portes. Une seule équipe peut en profiter.",
+    "decisions": [
+      {
+        "id": "A",
+        "titre": "Atelier de récupération",
+        "description": "Démonter les machines pendant la soirée.",
+        "sauvegardeNoel": 2,
+        "consequences": {
+          "cadeaux": 0,
+          "gourmandises": 0,
+          "economies": 3,
+          "rennes": 0,
+          "repos": -2,
+          "decorations": 0,
+          "festivites": -2,
+          "inventions": 2
+        }
+      },
+      {
+        "id": "B",
+        "titre": "Écurie étoilée",
+        "description": "Déplacer les jouets et financer un plafond lumineux.",
+        "sauvegardeNoel": 1,
+        "consequences": {
+          "cadeaux": -2,
+          "gourmandises": 0,
+          "economies": -1,
+          "rennes": 3,
+          "repos": 0,
+          "decorations": 2,
+          "festivites": 0,
+          "inventions": 0
+        }
+      },
+      {
+        "id": "C",
+        "titre": "Salon de thé",
+        "description": "Ranger les outils et les ornements pour le goûter.",
+        "sauvegardeNoel": 0,
+        "consequences": {
+          "cadeaux": 0,
+          "gourmandises": 3,
+          "economies": 0,
+          "rennes": 0,
+          "repos": 2,
+          "decorations": -2,
+          "festivites": 0,
+          "inventions": -1
+        }
+      },
+      {
+        "id": "D",
+        "titre": "Foire aux jouets",
+        "description": "Faire livrer les stands à la place des provisions.",
+        "sauvegardeNoel": -1,
+        "consequences": {
+          "cadeaux": 2,
+          "gourmandises": -1,
+          "economies": 0,
+          "rennes": -2,
+          "repos": 0,
+          "decorations": 0,
+          "festivites": 3,
+          "inventions": 0
+        }
+      }
+    ]
+  },
+  {
+    "id": "EVT-018",
+    "titre": "La poussière magique",
+    "impactInitial": 2,
+    "categorie": "benefique",
+    "image": "images/evenements/evt-018.webp",
+    "icone": "✨",
+    "description": "Un flacon de poudre volante se détache du bonnet du père Noël.",
+    "decisions": [
+      {
+        "id": "A",
+        "titre": "Sacs légers",
+        "description": "Alléger les cadeaux avec la poudre du laboratoire culinaire.",
+        "sauvegardeNoel": 2,
+        "consequences": {
+          "cadeaux": 2,
+          "gourmandises": -1,
+          "economies": 0,
+          "rennes": 3,
+          "repos": 0,
+          "decorations": 0,
+          "festivites": 0,
+          "inventions": -2
+        }
+      },
+      {
+        "id": "B",
+        "titre": "Feu céleste",
+        "description": "Engager une équipe de nuit pour illuminer le ciel.",
+        "sauvegardeNoel": 1,
+        "consequences": {
+          "cadeaux": 0,
+          "gourmandises": 0,
+          "economies": -2,
+          "rennes": 0,
+          "repos": -1,
+          "decorations": 3,
+          "festivites": 2,
+          "inventions": 0
+        }
+      },
+      {
+        "id": "C",
+        "titre": "Balais autonomes",
+        "description": "Nettoyer sans effort en recyclant les jouets décoratifs.",
+        "sauvegardeNoel": 0,
+        "consequences": {
+          "cadeaux": -2,
+          "gourmandises": 0,
+          "economies": 2,
+          "rennes": 0,
+          "repos": 3,
+          "decorations": -1,
+          "festivites": 0,
+          "inventions": 0
+        }
+      },
+      {
+        "id": "D",
+        "titre": "Soufflés volants",
+        "description": "Tester la recette dans le manège réservé au gala.",
+        "sauvegardeNoel": -1,
+        "consequences": {
+          "cadeaux": 0,
+          "gourmandises": 3,
+          "economies": 0,
+          "rennes": -2,
+          "repos": 0,
+          "decorations": 0,
+          "festivites": -2,
+          "inventions": 2
+        }
+      }
+    ]
+  },
+  {
+    "id": "EVT-019",
+    "titre": "Les lutins volontaires",
+    "impactInitial": 1,
+    "categorie": "benefique",
+    "image": "images/evenements/evt-019.webp",
+    "icone": "🧝",
+    "description": "Des cousins du Sud arrivent au village avec leurs outils.",
+    "decisions": [
+      {
+        "id": "A",
+        "titre": "Relève à la chaîne",
+        "description": "Payer les renforts avec le budget du sapin.",
+        "sauvegardeNoel": 2,
+        "consequences": {
+          "cadeaux": 3,
+          "gourmandises": 0,
+          "economies": -2,
+          "rennes": 0,
+          "repos": 2,
+          "decorations": -1,
+          "festivites": 0,
+          "inventions": 0
+        }
+      },
+      {
+        "id": "B",
+        "titre": "Cuisine des rennes",
+        "description": "Confier aux visiteurs les moules de l’atelier.",
+        "sauvegardeNoel": 1,
+        "consequences": {
+          "cadeaux": -1,
+          "gourmandises": 3,
+          "economies": 0,
+          "rennes": 2,
+          "repos": 0,
+          "decorations": 0,
+          "festivites": 0,
+          "inventions": -2
+        }
+      },
+      {
+        "id": "C",
+        "titre": "Chorale de nuit",
+        "description": "Répéter sous les fenêtres des écuries.",
+        "sauvegardeNoel": 0,
+        "consequences": {
+          "cadeaux": 0,
+          "gourmandises": 0,
+          "economies": 0,
+          "rennes": -2,
+          "repos": -1,
+          "decorations": 2,
+          "festivites": 3,
+          "inventions": 0
+        }
+      },
+      {
+        "id": "D",
+        "titre": "Stage de recyclage",
+        "description": "Transformer le matériel du banquet en inventions.",
+        "sauvegardeNoel": -1,
+        "consequences": {
+          "cadeaux": 0,
+          "gourmandises": -2,
+          "economies": 2,
+          "rennes": 0,
+          "repos": 0,
+          "decorations": 0,
+          "festivites": -2,
+          "inventions": 3
+        }
+      }
+    ]
+  },
+  {
+    "id": "EVT-020",
+    "titre": "L'étoile de Noël",
+    "impactInitial": 2,
+    "categorie": "benefique",
+    "image": "images/evenements/evt-020.webp",
+    "icone": "🌟",
+    "description": "Une étoile vient se poser sur le toit du village.",
+    "decisions": [
+      {
+        "id": "A",
+        "titre": "Route étoilée",
+        "description": "Guider les rennes avec les miroirs du four solaire.",
+        "sauvegardeNoel": 2,
+        "consequences": {
+          "cadeaux": 0,
+          "gourmandises": -2,
+          "economies": 0,
+          "rennes": 2,
+          "repos": 0,
+          "decorations": 3,
+          "festivites": 0,
+          "inventions": -1
+        }
+      },
+      {
+        "id": "B",
+        "titre": "Éclairage gratuit",
+        "description": "Éteindre la place et éclairer la fabrique.",
+        "sauvegardeNoel": 1,
+        "consequences": {
+          "cadeaux": 2,
+          "gourmandises": 0,
+          "economies": 3,
+          "rennes": 0,
+          "repos": 0,
+          "decorations": -2,
+          "festivites": -2,
+          "inventions": 0
+        }
+      },
+      {
+        "id": "C",
+        "titre": "Observatoire",
+        "description": "Installer des hamacs dans les chariots de livraison.",
+        "sauvegardeNoel": 0,
+        "consequences": {
+          "cadeaux": -2,
+          "gourmandises": 0,
+          "economies": 0,
+          "rennes": -1,
+          "repos": 3,
+          "decorations": 0,
+          "festivites": 0,
+          "inventions": 2
+        }
+      },
+      {
+        "id": "D",
+        "titre": "Souper sous les étoiles",
+        "description": "Financer un banquet jusqu’à l’aube.",
+        "sauvegardeNoel": -1,
+        "consequences": {
+          "cadeaux": 0,
+          "gourmandises": 2,
+          "economies": -1,
+          "rennes": 0,
+          "repos": -2,
+          "decorations": 0,
+          "festivites": 3,
+          "inventions": 0
+        }
+      }
+    ]
+  }
+]

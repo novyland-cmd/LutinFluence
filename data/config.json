@@ -1,0 +1,35 @@
+{
+  "nom": "Lutinfluence",
+  "slogan": "Tous pour Noël, chacun pour soi !",
+  "version": "0.1.2",
+  "auteur": "Yvon Landry",
+  "editeur": "NovyLand Games",
+  "joueurs": {
+    "minimum": 3,
+    "maximum": 8
+  },
+  "nombreManches": 6,
+  "sauvegardeNoel": {
+    "initiale": 6,
+    "minimum": 0,
+    "maximum": 10,
+    "seuilVictoire": 7
+  },
+  "points": {
+    "initial": 0,
+    "bonneDeduction": 2,
+    "discretion": 1
+  },
+  "selectionEvenements": {
+    "problematique": 4,
+    "opportunite": 1,
+    "benefique": 1
+  },
+  "impactSansMajorite": -1,
+  "egaliteFinale": "victoirePartagee",
+  "nombrePersonnages": 8,
+  "objectifsParPersonnage": 1,
+  "nombreEvenements": 20,
+  "decisionsParEvenement": 4,
+  "serveur": ""
+}
