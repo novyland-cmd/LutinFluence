@@ -303,3 +303,35 @@ test('Le nouvel hôte peut poursuivre après le départ du créateur', () => {
   step(r,r.players[0])
   assert.equal(r.round,2)
 })
+
+test('Un clic répété envoie le même vote et une seule carte reste sélectionnée', async () => {
+  const r = setup(3)
+  all(r)
+  const player = r.players[0], sent = []
+  const screen = {querySelectorAll:()=>[],insertAdjacentHTML(){}}
+  const elements = {screen, vote:{}, popup:{close(){},addEventListener(){}},
+    credits:{},brand:{},notice:{dataset:{}}}
+  const src = readFileSync('js/app.js','utf8').replace(/^import .*$/gm,'')
+  const context = {
+    document:{getElementById:id=>elements[id],addEventListener(){}},
+    location:new URL('http://localhost/'),URL,localStorage:{getItem:()=>null},
+    load:async()=>data,configure(){},btn:()=>'',render,window:{scrollTo(){}},
+    clearTimeout(){},setTimeout(){},
+    send:async ({action})=>{
+      sent.push(action.value)
+      r.act(player,action)
+      return {state:r.view(player)}
+    },initial:r.view(player)
+  }
+  await runInNewContext('(async()=>{' + src + ';session={};draw(initial)})()',context)
+  const inputs = ['A','B'].map(value=>({value,name:'vote',closest:()=>({classList:{toggle(){}}})}))
+  for (const target of [inputs[0],inputs[0],inputs[1]]) {
+    inputs.forEach(i=>i.checked=i===target)
+    elements.vote.onclick({target,currentTarget:{querySelectorAll:()=>inputs}})
+    await new Promise(resolve=>setImmediate(resolve))
+    assert.equal(screen.innerHTML.match(/class="card selected"/g)?.length,1)
+    assert.ok(screen.innerHTML.includes('value="'+target.value+'" checked'))
+  }
+  assert.deepEqual(sent,['A','A','B'])
+  assert.equal(r.view(player).count,1)
+})

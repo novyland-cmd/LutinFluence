@@ -58,12 +58,14 @@ test('Worker • votes et scores après restauration, jetons, fermeture et isola
   for (const p of players) await act(p, 'ROLE_REVEAL', 0)
   await act(a, 'VOTING', 1, 'A')
   assert.equal((await act(a, 'VOTING', 1, 'B')).state.me.vote, 'B')
+  assert.equal((await act(a, 'VOTING', 1, 'B')).state.me.vote, 'B')
   assert.equal((await poll(a)).state.me.vote, 'B')
   const b = (await poll(players[1])).state
   assert.equal(b.count, 1)
   assert.equal(b.result, null)
   assert.ok(!JSON.stringify(b).includes(a.token))
   for (const p of players.slice(1)) await act(p, 'VOTING', 1, 'A')
+  assert.equal((await act(a, 'VOTING', 1, 'A')).status, 400)
   for (const p of players) {
     const { state } = await poll(p)
     assert.equal(state.result.votes[0].count, 2)

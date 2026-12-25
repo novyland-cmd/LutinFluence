@@ -1,6 +1,6 @@
 import { load } from './data-loader.js'
 import { configure, send, share, invitation } from './multiplayer.js'
-import { render, rules, secret, btn } from './ui.js'
+import { render, rules, secret, btn } from './ui.js?v=vote3'
 const $ = id => document.getElementById(id), screen = $('screen'), popup = $('popup')
 const notice = t => $('notice').textContent = t
 const bind = (id, fn) => { if ($(id)) $(id).onclick = fn }
@@ -73,7 +73,12 @@ function draw(s, force = false) {
   for (const id of ['start', 'ok']) bind(id, () => act(true))
   bind('secret', () => show(secret(s.me)))
   bind('home', reset)
-  if ($('vote')) $('vote').onchange = e => {
+  if ($('vote')) $('vote').onclick = e => {
+    // A label also dispatches a click on its radio, even for the same choice.
+    if (e.target.name !== 'vote') return
+    for (const radio of e.currentTarget.querySelectorAll('input')) {
+      radio.closest('label').classList.toggle('selected', radio.checked)
+    }
     pendingVote = { phase: s.phase, round: s.round, value: e.target.value }
     flushVote()
   }
@@ -112,6 +117,8 @@ async function request(op, extra = {}) {
     if (op !== 'poll' || $('notice').dataset.network) notice('')
     delete $('notice').dataset.network
     draw(s)
+    if (s.phase === 'VOTING' && s.me.done && s.me.vote == null)
+      notice('Le serveur ne renvoie pas votre choix. Vérifiez la mise à jour du serveur de jeu.')
   } catch (e) {
     if (extra.action?.phase === 'VOTING' && !pendingVote) draw(state, true)
     notice(e.message)
