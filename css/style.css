@@ -25,7 +25,9 @@ article,.card,.status{display:block}
 article,.card,dialog,.status{background:#fff9ec;color:#15393e;border:1px solid #eed4a0;border-radius:20px;padding:18px;margin:12px 0;overflow-wrap:anywhere;box-shadow:0 6px 22px #00162133}
 label,.card{text-align:left;display:block;font-weight:bold;margin-top:12px}
 .card{font-weight:400;cursor:pointer;border:3px solid transparent;padding:14px}
-.card:has(:checked){border-color:#ffbf47;background:#fff1c9}
+.card:has(:checked){border-color:#006657;background:#e2f6eb}
+.my-vote{display:none}
+.card input:checked + .my-vote{display:table;background:#006657;color:white;padding:4px 10px;border-radius:12px;font-weight:bold;margin-bottom:8px}
 .card p,article p{font-size:.94rem}
 input[type=radio]{width:21px;height:21px;min-height:0;float:right;margin:0 0 8px 6px;accent-color:#006657}
 .effects{display:grid;grid-template-columns:1fr 1fr;gap:5px 10px;margin-top:10px;font-size:clamp(.71rem,3.2vw,.9rem)}

@@ -69,6 +69,6 @@ Essai manuel conseillé sur trois appareils ou plus. Vérifiez la lisibilité en
 
 ## Changements de la version 0.1.2
 
-Chaque sélection enregistre immédiatement un vote secret et remplace le choix précédent. Le vote se termine dès que tous les joueurs ont répondu. La décision qui reçoit le plus de voix s’applique à tous. À quatre joueurs, un vote de 2–1–1 suffit pour l’emporter. Si plusieurs décisions arrivent à égalité en tête, Noël perd 1 point et les scores personnels restent inchangés. Cette pénalité s’ajoute à l’impact initial de l’événement.
+Votre choix reste surligné jusqu’à ce que vous le changiez ou que tout le monde ait voté. Les résultats s’affichent alors sur tous les écrans. Seul l’hôte peut poursuivre la partie. Chaque sélection enregistre immédiatement un vote secret et remplace le choix précédent. Le vote se termine dès que tous les joueurs ont répondu. La décision qui reçoit le plus de voix s’applique à tous. À quatre joueurs, un vote de 2–1–1 suffit pour l’emporter. Si plusieurs décisions arrivent à égalité en tête, Noël perd 1 point et les scores personnels restent inchangés. Cette pénalité s’ajoute à l’impact initial de l’événement.
 
 Le bouton Quitter la partie demande confirmation. Le joueur sort du classement et son vote en cours est retiré. La partie continue si au moins trois joueurs restent. Sinon elle s’arrête sans gagnant. Fermer simplement son navigateur conserve sa place.

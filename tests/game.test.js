@@ -55,7 +55,7 @@ for (let n = 3; n <= 8; n++)test(n + ' joueurs • six manches et déductions', 
     assert.equal(r.history.length, i)
     assert.equal(r.gauge, Math.min(10, before + d.sauvegardeNoel))
     ps.forEach((p, k) => assert.equal(p.score, old[k] + d.consequences[p.role.objectif.id]))
-    all(r)
+    step(r,ps[0])
   }
   assert.equal(r.phase, 'FINAL_DEDUCTION')
   const answers = Object.fromEntries(ps.map(p => [p.id, p.role.objectif.id]))
@@ -73,7 +73,7 @@ test('Échecs immédiats et seuil final', () => {
   assert.equal(r.phase, 'GAME_OVER_FAILURE')
   for (const end of [6, 7]) {
     r = setup(3); r.deck = Array(6).fill(data.events[12]); all(r)
-    for (let i = 0; i < 6; i++) { all(r, i === 5 && end === 7 ? 'B' : 'C'); all(r) }
+    for (let i = 0; i < 6; i++) { all(r, i === 5 && end === 7 ? 'B' : 'C'); step(r,r.players[0]) }
     assert.equal(r.phase, end === 6 ? 'GAME_OVER_FAILURE' : 'FINAL_DEDUCTION')
   }
 })
@@ -128,7 +128,8 @@ test('Fiche privée accessible pendant toutes les phases et les attentes', () =>
   confirm()
   for (let i = 0; i < 6; i++) {
     confirm(r.event.decisions.reduce((a,b) => a.sauvegardeNoel > b.sauvegardeNoel ? a : b).id)
-    confirm()
+    check()
+    step(r,me)
   }
   confirm(Object.fromEntries(r.players.map(p => [p.id, p.role.objectif.id])))
   check()
@@ -266,4 +267,39 @@ test('API locale • vote, scores, fermeture au dernier départ', async () => {
     assert.ok((await api({ op: 'leave', code, token })).left)
   }
   assert.match((await api({ op: 'poll', code, token: a.token })).error, /expirée/)
+})
+
+test('Résultats simultanés et passage à la manche suivante réservé à l’hôte', () => {
+  const r = setup(4)
+  all(r)
+  const [host,b,c,d] = r.players
+  step(r,b,'B')
+  step(r,c,'A')
+  assert.match(render(r.view(b),data), /value="B" checked><span class="my-vote">✓ Mon choix/)
+  step(r,b,'A')
+  step(r,host,'A')
+  assert.match(render(r.view(b),data), /value="A" checked/)
+  step(r,d,'B')
+  assert.equal(r.phase,'ROUND_RESULT')
+  for (const p of r.players) {
+    const html = render(r.view(p),data)
+    assert.match(html,/VOTE DU CONSEIL/)
+    assert.doesNotMatch(html,/J’ai vu|Mon choix/)
+    assert.equal(html.includes('Lancer la manche suivante'),p === host)
+  }
+  assert.throws(()=>step(r,b),/hôte/)
+  assert.equal(r.round,1)
+  step(r,host)
+  assert.equal(r.round,2)
+  assert.equal(r.view(b).count,0)
+  assert.doesNotMatch(render(r.view(b),data),/ checked/)
+})
+test('Le nouvel hôte peut poursuivre après le départ du créateur', () => {
+  const r = setup(4)
+  all(r)
+  all(r,'A')
+  r.leave(r.players[0])
+  assert.match(render(r.view(r.players[0]),data),/Lancer la manche suivante/)
+  step(r,r.players[0])
+  assert.equal(r.round,2)
 })

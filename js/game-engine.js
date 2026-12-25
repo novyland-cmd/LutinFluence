@@ -50,9 +50,12 @@ export class Room {
     else this.change('VOTING')
   }
   act(p, { phase, round, value }) {
-    requireValid(this.players.includes(p) && phase === this.phase && round === this.round && !this.table && this.phase !== "CANCELLED" && (phase === "VOTING" || p.answer === undefined))
+    requireValid(this.players.includes(p) && phase === this.phase && round === this.round && !this.table && this.phase !== "CANCELLED" && (phase === "ROUND_RESULT" || phase === "VOTING" || p.answer === undefined))
     const { players, c } = this
-    if (phase === 'LOBBY') {
+    if (phase === 'ROUND_RESULT') {
+      requireValid(p.id === this.host && value === true, 'Seul l’hôte peut poursuivre la partie.')
+      this.next()
+    } else if (phase === 'LOBBY') {
       requireValid(p.id === this.host && players.length >= c.joueurs.minimum && players.every(q => Date.now() - q.seen < 15000), 'Attendez les joueurs connectés')
       const bag = shuffle(this.roles)
       for (const q of players) { q.role = bag.pop(); q.score = c.points.initial }
