@@ -157,8 +157,19 @@ test('Fermer masque la fenêtre et efface le contenu privé', async () => {
   }
   assert.match(readFileSync('css/style.css','utf8'),/dialog:not\(\[open\]\)\{display:none\}/)
 })
-test('Sans majorité absolue, Noël perd un point et les scores restent inchangés', () => {
-  for (const votes of ['ABC', 'AABC', 'AABB', 'AABBC', 'AAABBCD']) {
+test('Un choix seul en tête suffit pour appliquer les effets à tous', () => {
+  for (const [votes, id] of [['ABBC','B'], ['AAABBCD','A'], ['ABCDDD','D']]) {
+    const r = setup(votes.length)
+    all(r)
+    const decision = r.event.decisions.find(d => d.id === id)
+    r.players.forEach((p,i) => step(r,p,votes[i]))
+    assert.equal(r.result.decision,decision)
+    assert.equal(r.result.impact,decision.sauvegardeNoel)
+    for (const p of r.players) assert.equal(p.score,decision.consequences[p.role.objectif.id])
+  }
+})
+test('En cas d’égalité en tête, Noël perd un point et les scores restent inchangés', () => {
+  for (const votes of ['ABC', 'ABCD', 'AABB', 'AABBC', 'ABBCCDD']) {
     const r = setup(votes.length)
     all(r)
     const before = r.gauge
@@ -166,7 +177,7 @@ test('Sans majorité absolue, Noël perd un point et les scores restent inchang�
     assert.equal(r.result.decision,null)
     assert.equal(r.gauge,before-1)
     assert.ok(r.players.every((p,i)=>p.score===i-1))
-    assert.match(render(r.view(r.players[0]),data),/Aucune majorité/)
+    assert.match(render(r.view(r.players[0]),data),/Égalité en tête/)
   }
 })
 test('La pénalité peut faire tomber Noël à zéro', () => {
@@ -175,7 +186,7 @@ test('La pénalité peut faire tomber Noël à zéro', () => {
   r.gauge = 1
   r.players.forEach((p,i)=>step(r,p,'ABC'[i]))
   assert.equal(r.phase,'GAME_OVER_FAILURE')
-  assert.match(render(r.view(r.players[0]),data),/Aucune majorité/)
+  assert.match(render(r.view(r.players[0]),data),/Égalité en tête/)
 })
 test('Départ de l’hôte dans la salle et invalidation du jeton', async () => {
   const {state,token} = await api({op:'create',name:'Yvon'})

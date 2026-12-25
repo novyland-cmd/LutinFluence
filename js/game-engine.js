@@ -85,7 +85,9 @@ export class Room {
   }
   resolve() {
     const votes = this.event.decisions.map(d => ({ id: d.id, count: this.players.filter(p => p.answer === d.id).length }))
-    const winner = votes.find(v => v.count * 2 > this.players.length)
+    const maxVotes = Math.max(...votes.map(v => v.count))
+    const leaders = votes.filter(v => v.count === maxVotes)
+    const winner = leaders.length === 1 ? leaders[0] : null
     const decision = winner ? this.event.decisions.find(d => d.id === winner.id) : null
     const impact = decision ? decision.sauvegardeNoel : this.c.impactSansMajorite
     this.impact(impact)

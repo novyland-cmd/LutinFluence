@@ -1,32 +1,33 @@
-✔ Worker • votes et scores après restauration, jetons, fermeture et isolation (28.231042ms)
-✔ Worker • expiration, prolongation et alarme (0.958292ms)
-✔ Worker • CORS, taille, compatibilité et limites avant accès aux salles (0.576041ms)
-✔ Client • adresse API, empreinte, invitation et QR en production et sur Wi-Fi (53.274417ms)
-✔ Configuration et équilibre des conséquences (1.661042ms)
-✔ 3 joueurs • six manches et déductions (2.322958ms)
-✔ 4 joueurs • six manches et déductions (0.733458ms)
-✔ 5 joueurs • six manches et déductions (0.466875ms)
-✔ 6 joueurs • six manches et déductions (0.520875ms)
-✔ 7 joueurs • six manches et déductions (0.626667ms)
-✔ 8 joueurs • six manches et déductions (0.418166ms)
-✔ Échecs immédiats et seuil final (0.287875ms)
-✔ Discrétion et victoire partagée (0.135125ms)
-✔ API • création, capacité, jeton et reprise de session (8.4745ms)
-✔ Invitation • génération du QR sans service externe (25.759875ms)
-✔ Fiche privée accessible pendant toutes les phases et les attentes (1.303791ms)
-✔ Fermer masque la fenêtre et efface le contenu privé (1.353666ms)
-✔ Sans majorité absolue, Noël perd un point et les scores restent inchangés (0.311125ms)
-✔ La pénalité peut faire tomber Noël à zéro (0.085209ms)
-✔ Départ de l’hôte dans la salle et invalidation du jeton (2.653083ms)
-✔ Départ pendant le vote avant ou après confirmation (0.132708ms)
-✔ Départ sous le minimum sans gagnant (0.063916ms)
-✔ Départ pendant les déductions sans bloquer le classement (0.086667ms)
-✔ API locale • vote, scores, fermeture au dernier départ (7.351125ms)
-ℹ tests 24
+✔ Worker • votes et scores après restauration, jetons, fermeture et isolation (28.053833ms)
+✔ Worker • expiration, prolongation et alarme (1.643333ms)
+✔ Worker • CORS, taille, compatibilité et limites avant accès aux salles (0.873542ms)
+✔ Client • adresse API, empreinte, invitation et QR en production et sur Wi-Fi (57.079834ms)
+✔ Configuration et équilibre des conséquences (1.840125ms)
+✔ 3 joueurs • six manches et déductions (2.196542ms)
+✔ 4 joueurs • six manches et déductions (0.5335ms)
+✔ 5 joueurs • six manches et déductions (0.63ms)
+✔ 6 joueurs • six manches et déductions (0.494625ms)
+✔ 7 joueurs • six manches et déductions (0.549875ms)
+✔ 8 joueurs • six manches et déductions (0.59ms)
+✔ Échecs immédiats et seuil final (0.306ms)
+✔ Discrétion et victoire partagée (0.133708ms)
+✔ API • création, capacité, jeton et reprise de session (9.144084ms)
+✔ Invitation • génération du QR sans service externe (27.365542ms)
+✔ Fiche privée accessible pendant toutes les phases et les attentes (1.077958ms)
+✔ Fermer masque la fenêtre et efface le contenu privé (0.930917ms)
+✔ Un choix seul en tête suffit pour appliquer les effets à tous (0.231125ms)
+✔ En cas d’égalité en tête, Noël perd un point et les scores restent inchangés (0.276333ms)
+✔ La pénalité peut faire tomber Noël à zéro (0.090417ms)
+✔ Départ de l’hôte dans la salle et invalidation du jeton (2.525875ms)
+✔ Départ pendant le vote avant ou après confirmation (0.147708ms)
+✔ Départ sous le minimum sans gagnant (0.062709ms)
+✔ Départ pendant les déductions sans bloquer le classement (0.090375ms)
+✔ API locale • vote, scores, fermeture au dernier départ (7.73875ms)
+ℹ tests 25
 ℹ suites 0
-ℹ pass 24
+ℹ pass 25
 ℹ fail 0
 ℹ cancelled 0
 ℹ skipped 0
 ℹ todo 0
-ℹ duration_ms 196.368125
+ℹ duration_ms 188.89075

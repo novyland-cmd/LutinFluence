@@ -69,6 +69,6 @@ Essai manuel conseillé sur trois appareils ou plus. Vérifiez la lisibilité en
 
 ## Changements de la version 0.1.2
 
-Il faut plus de la moitié des voix pour retenir une décision. Sans majorité, les scores personnels restent inchangés et Noël perd un point en plus de l’impact initial de l’événement.
+La décision qui reçoit le plus de voix s’applique à tous. À quatre joueurs, un vote de 2–1–1 suffit pour l’emporter. Si plusieurs décisions arrivent à égalité en tête, Noël perd 1 point et les scores personnels restent inchangés. Cette pénalité s’ajoute à l’impact initial de l’événement.
 
 Le bouton Quitter la partie demande confirmation. Le joueur sort du classement et son vote en cours est retiré. La partie continue si au moins trois joueurs restent. Sinon elle s’arrête sans gagnant. Fermer simplement son navigateur conserve sa place.
