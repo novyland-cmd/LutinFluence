@@ -9,7 +9,7 @@ export function rules(c) {
   const g = c.sauvegardeNoel
   return `<h2>Règles du jeu</h2><p>Le père Noël part bientôt. Sous chaque bonnet se cache une ambition secrète !</p>
  <h3>Sauvez Noël ensemble</h3><p>La jauge commence à ${g.initiale}/${g.maximum}. À zéro, tout le monde perd immédiatement. Après ${c.nombreManches} manches, il faut au moins ${g.seuilVictoire} pour sauver Noël.</p>
- <h3>Défendez votre objectif</h3><p>Chaque événement modifie la jauge dès son apparition. Discutez, puis confirmez votre vote secret. La décision qui reçoit le plus de voix s’applique à tous. À quatre joueurs, un vote de 2–1–1 suffit pour l’emporter. Si plusieurs décisions arrivent à égalité en tête, Noël perd ${Math.abs(c.impactSansMajorite)} point${c.impactSansMajorite < -1 ? 's' : ''} et les scores personnels restent inchangés.</p>
+ <h3>Défendez votre objectif</h3><p>Chaque événement modifie la jauge dès son apparition. Discutez, puis touchez une réponse pour voter en secret. Vous pouvez changer de réponse jusqu’au dernier vote, qui clôt le scrutin immédiatement. La décision qui reçoit le plus de voix s’applique à tous. À quatre joueurs, un vote de 2–1–1 suffit pour l’emporter. Si plusieurs décisions arrivent à égalité en tête, Noël perd ${Math.abs(c.impactSansMajorite)} point${c.impactSansMajorite < -1 ? 's' : ''} et les scores personnels restent inchangés.</p>
  <p>Ajoutez à votre score la valeur de votre objectif sur la carte retenue. Votre score peut devenir négatif.</p>
  <h3>Démasquez les lutins</h3><p>Si Noël est sauvé, devinez l’objectif de chaque adversaire. Chaque bonne réponse rapporte ${c.points.bonneDeduction} point(s). Chaque adversaire qui se trompe à votre sujet vous rapporte ${c.points.discretion} point(s). Le meilleur total remporte le titre de Lutin de l’année. Les ex æquo partagent la victoire.</p>`
 }
@@ -39,7 +39,7 @@ export function render(s, { c, roles }) {
   const g = c.sauvegardeNoel
   const status = `<div class="status"><div class="row">Manche ${s.round}/${c.nombreManches}<strong>Noël ${s.gauge}/${g.maximum}</strong><span>Score · ${me.score}</span></div>
  <meter min="0" max="${g.maximum}" value="${s.gauge}" low="${g.seuilVictoire}" optimum="${g.maximum}"></meter>
- ${phase === 'VOTING' ? s.count + '/' + s.players.length + ' votes confirmés · Le choix seul en tête l’emporte · ' : ''}Objectif collectif ≥ ${g.seuilVictoire}
+ ${phase === 'VOTING' ? s.count + '/' + s.players.length + ' votes reçus · Le choix seul en tête l’emporte · ' : ''}Objectif collectif ≥ ${g.seuilVictoire}
  <button id="secret" type="button" aria-haspopup="dialog" aria-controls="popup">Mon lutin et mon objectif</button></div>`
   const wait = `<article>Confirmations · ${s.count}/${s.players.length}<p>En attente des autres lutins…</p></article>`
   const ack = label => me.done ? wait : btn('ok', label)
@@ -52,7 +52,6 @@ export function render(s, { c, roles }) {
   if (phase === 'ROLE_REVEAL') return status + (me.done ? wait : `<article><small>POUR VOS YEUX SEULEMENT</small>${secret(me)}</article>` + ack('Je suis prêt'))
   if (phase === 'ROUND_RESULT') return status + results(s) + ack('J’ai vu le résultat')
   if (phase === 'FINAL_DEDUCTION') return status + '<article><h2>Noël est sauvé !</h2>Quel objectif cachait chaque lutin ?</article>' + (me.done ? wait : `<form id="guess"><article>${s.players.filter(p => p.id !== me.id).map(p => `<label>${esc(p.name)}<select required name="${p.id}"><option value="">Choisir un objectif</option>${roles.map(r => `<option value="${r.objectif.id}">${r.icone} ${r.objectif.nom}</option>`).join('')}</select></label>`).join('')}</article><button>Confirmer mes déductions</button></form>`)
-  if (me.done) return status + '<article><h2>Vote confirmé</h2>Les votes restent secrets jusqu’au dernier choix.</article>'
   return status + `<article>${art(e)}<h2>${e.titre}</h2>${e.description}<p>Impact déjà appliqué · Noël ${delta(e.impactInitial)}</p></article>
- <p>Discutez, puis choisissez une décision.</p><form id="vote">${e.decisions.map(d => `<label class="card"><input required type="radio" name="vote" value="${d.id}">${card(d, roles)}</label>`).join('')}<button>Confirmer mon vote définitif</button></form>`
+ <p>${me.done ? "Vote enregistré. Vous pouvez changer de réponse jusqu’au dernier vote." : "Touchez une réponse pour voter. Le dernier vote clôt le scrutin."}</p><div id="vote">${e.decisions.map(d => `<label class="card"><input required type="radio" name="vote" value="${d.id}"${me.vote === d.id ? " checked" : ""}>${card(d, roles)}</label>`).join('')}</div>`
 }

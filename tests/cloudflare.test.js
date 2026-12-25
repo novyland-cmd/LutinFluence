@@ -57,7 +57,8 @@ test('Worker • votes et scores après restauration, jetons, fermeture et isola
   await act(a, 'LOBBY', 0)
   for (const p of players) await act(p, 'ROLE_REVEAL', 0)
   await act(a, 'VOTING', 1, 'A')
-  assert.equal((await act(a, 'VOTING', 1, 'B')).status, 400)
+  assert.equal((await act(a, 'VOTING', 1, 'B')).state.me.vote, 'B')
+  assert.equal((await poll(a)).state.me.vote, 'B')
   const b = (await poll(players[1])).state
   assert.equal(b.count, 1)
   assert.equal(b.result, null)
@@ -65,7 +66,8 @@ test('Worker • votes et scores après restauration, jetons, fermeture et isola
   for (const p of players.slice(1)) await act(p, 'VOTING', 1, 'A')
   for (const p of players) {
     const { state } = await poll(p)
-    assert.equal(state.result.votes[0].count, 3)
+    assert.equal(state.result.votes[0].count, 2)
+    assert.equal(state.result.votes[1].count, 1)
     assert.equal(state.me.score, raw[0].points.initial + state.result.decision.consequences[state.me.role.objectif.id])
   }
   for (const p of players) assert.ok((await api({ op: 'leave', code, token: p.token })).left)

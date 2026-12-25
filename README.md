@@ -63,12 +63,12 @@ La dernière commande lance une API locale de développement. Arrêtez-la avec C
 
 `npm test` exécute les [tests automatisés](docs/tests.txt) sans réseau. Les tests du Worker simulent les liaisons Cloudflare et recréent le Durable Object entre les requêtes. Le test de reprise a aussi été effectué avec deux processus successifs de workerd et une base SQLite locale. Les limites réelles du compte et les essais sur téléphones restent à vérifier.
 
-Essai manuel conseillé sur trois appareils ou plus. Vérifiez la lisibilité en portrait, le maintien d’un choix avant confirmation, le rechargement après vote, le retour après veille, le blocage des votes en double et les déductions simultanées. Vérifiez aussi un abandon collectif à zéro et une fin à sept.
+Essai manuel conseillé sur trois appareils ou plus. Vérifiez la lisibilité en portrait, le changement de réponse sans confirmation, le rechargement après vote, le retour après veille, le décompte d’un seul vote par joueur et les déductions simultanées. Vérifiez aussi un abandon collectif à zéro et une fin à sept.
 
 [Architecture et limites](docs/architecture.md) · [Modifier le jeu](docs/format-json.md)
 
 ## Changements de la version 0.1.2
 
-La décision qui reçoit le plus de voix s’applique à tous. À quatre joueurs, un vote de 2–1–1 suffit pour l’emporter. Si plusieurs décisions arrivent à égalité en tête, Noël perd 1 point et les scores personnels restent inchangés. Cette pénalité s’ajoute à l’impact initial de l’événement.
+Chaque sélection enregistre immédiatement un vote secret et remplace le choix précédent. Le vote se termine dès que tous les joueurs ont répondu. La décision qui reçoit le plus de voix s’applique à tous. À quatre joueurs, un vote de 2–1–1 suffit pour l’emporter. Si plusieurs décisions arrivent à égalité en tête, Noël perd 1 point et les scores personnels restent inchangés. Cette pénalité s’ajoute à l’impact initial de l’événement.
 
 Le bouton Quitter la partie demande confirmation. Le joueur sort du classement et son vote en cours est retiré. La partie continue si au moins trois joueurs restent. Sinon elle s’arrête sans gagnant. Fermer simplement son navigateur conserve sa place.

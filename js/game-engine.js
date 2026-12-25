@@ -50,7 +50,7 @@ export class Room {
     else this.change('VOTING')
   }
   act(p, { phase, round, value }) {
-    requireValid(this.players.includes(p) && phase === this.phase && round === this.round && !this.table && this.phase !== "CANCELLED" && p.answer === undefined)
+    requireValid(this.players.includes(p) && phase === this.phase && round === this.round && !this.table && this.phase !== "CANCELLED" && (phase === "VOTING" || p.answer === undefined))
     const { players, c } = this
     if (phase === 'LOBBY') {
       requireValid(p.id === this.host && players.length >= c.joueurs.minimum && players.every(q => Date.now() - q.seen < 15000), 'Attendez les joueurs connectés')
@@ -102,7 +102,7 @@ export class Room {
       code: this.code, revision: this.revision, host: this.host, phase: this.phase, round: this.round, gauge: this.gauge, event: this.event, result: this.result, table: this.table,
       players: this.players.map(q => ({ name: q.name, id: q.id, online: Date.now() - q.seen < 15000 })),
       count: this.players.filter(q => q.answer !== undefined).length,
-      me: { id: p.id, role: p.role, score: p.score, done: p.answer !== undefined }
+      me: { id: p.id, role: p.role, score: p.score, done: p.answer !== undefined, vote: this.phase === "VOTING" ? p.answer : undefined }
     }
   }
 }

@@ -37,13 +37,15 @@ function form(join) {
     request(join ? 'join' : 'create', Object.fromEntries(new FormData(e.target)))
   }
 }
-function draw(s) {
-  const changed = !state || state.phase !== s.phase || state.round !== s.round || state.me.done !== s.me.done
-  if (!changed && s.phase !== 'LOBBY' && s.revision === state.revision) return
+let pendingVote
+function draw(s, force = false) {
+  const changed = !state || state.phase !== s.phase || state.round !== s.round || (s.phase !== 'VOTING' && state.me.done !== s.me.done)
+  if (!force && !changed && s.phase !== 'LOBBY' && s.revision === state.revision) return
   if (!changed && s.phase === 'LOBBY' && JSON.stringify(state.players) === JSON.stringify(s.players)) return
-  const saved = changed ? [] : [...screen.querySelectorAll('select,input:checked')].map(el => [el.name, el.value])
+  const saved = changed ? [] : [...screen.querySelectorAll('select')].map(el => [el.name, el.value])
   state = s
-  screen.innerHTML = render(s, data)
+  const pending = s.phase === 'VOTING' && pendingVote?.round === s.round
+  screen.innerHTML = render(pending ? { ...s, me: { ...s.me, vote: pendingVote.value } } : s, data)
   if (changed) { popup.close(); window.scrollTo(0, 0) }
   for (const [name, value] of saved) {
     const field = screen.querySelector('form')?.elements.namedItem(name)
@@ -71,11 +73,22 @@ function draw(s) {
   for (const id of ['start', 'ok']) bind(id, () => act(true))
   bind('secret', () => show(secret(s.me)))
   bind('home', reset)
-  for (const id of ['vote', 'guess']) if ($(id)) $(id).onsubmit = e => {
-    e.preventDefault()
-    const fields = Object.fromEntries(new FormData(e.target))
-    act(id === 'vote' ? fields.vote : fields)
+  if ($('vote')) $('vote').onchange = e => {
+    pendingVote = { phase: s.phase, round: s.round, value: e.target.value }
+    flushVote()
   }
+  if ($('guess')) $('guess').onsubmit = e => {
+    e.preventDefault()
+    act(Object.fromEntries(new FormData(e.target)))
+  }
+}
+// Coalesce rapid changes while a poll or an earlier vote is in flight.
+function flushVote() {
+  if (busy || !pendingVote) return
+  const action = pendingVote
+  pendingVote = undefined
+  if (session && state.phase === action.phase && state.round === action.round)
+    request('act', { action })
 }
 function reset() {
   localStorage.removeItem(key)
@@ -100,6 +113,7 @@ async function request(op, extra = {}) {
     delete $('notice').dataset.network
     draw(s)
   } catch (e) {
+    if (extra.action?.phase === 'VOTING' && !pendingVote) draw(state, true)
     notice(e.message)
     if (op === 'poll') {
       $('notice').dataset.network = '1'
@@ -112,6 +126,7 @@ async function request(op, extra = {}) {
   } finally {
     busy = false
     if (session && !state?.table && state?.phase !== "CANCELLED") timer = setTimeout(() => request('poll'), 1100)
+    flushVote()
   }
 }
 try {

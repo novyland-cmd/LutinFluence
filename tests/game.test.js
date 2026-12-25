@@ -43,13 +43,13 @@ for (let n = 3; n <= 8; n++)test(n + ' joueurs • six manches et déductions', 
     const old = ps.map(p => p.score), before = r.gauge
     const action = { phase: r.phase, round: i, value: d.id }
     step(r, ps[0], d.id)
-    assert.throws(() => r.act(ps[0], action))
+    r.act(ps[0], action)
     const view = r.view(ps[1])
     assert.equal(view.count, 1)
     assert.equal(view.result, null)
     assert.deepEqual(Object.keys(view.players[0]), ['name', 'id', 'online'])
     assert.ok(!JSON.stringify(view).includes('secret0'))
-    assert.ok(render(view, data).includes('Confirmer mon vote'))
+    assert.doesNotMatch(render(view, data), /Confirmer mon vote| checked/)
     for (const p of ps.slice(1)) step(r, p, p === ps[1] ? r.event.decisions.find(x => x !== d).id : d.id)
     assert.throws(() => r.act(ps[0], action))
     assert.equal(r.history.length, i)
@@ -157,6 +157,27 @@ test('Fermer masque la fenêtre et efface le contenu privé', async () => {
   }
   assert.match(readFileSync('css/style.css','utf8'),/dialog:not\(\[open\]\)\{display:none\}/)
 })
+test('Un vote modifié reste privé et seul le dernier choix compte', () => {
+  const r = setup(3)
+  const [a,b,c] = r.players
+  step(r,a)
+  assert.throws(() => step(r,a))
+  step(r,b)
+  step(r,c)
+  step(r,a,'A')
+  step(r,b,'B')
+  step(r,a,'B')
+  assert.throws(() => step(r,a,'Z'))
+  assert.equal(r.view(b).count,2)
+  assert.equal(r.view(c).me.vote,undefined)
+  const html = render(r.view(a),data)
+  assert.match(html,/value="B" checked/)
+  assert.equal(html.match(/type="radio"/g).length,4)
+  step(r,c,'C')
+  assert.equal(r.result.decision.id,'B')
+  assert.deepEqual(r.result.votes.map(v => v.count),[0,2,1,0])
+  assert.throws(() => r.act(a,{phase:'VOTING',round:1,value:'A'}))
+})
 test('Un choix seul en tête suffit pour appliquer les effets à tous', () => {
   for (const [votes, id] of [['ABBC','B'], ['AAABBCD','A'], ['ABCDDD','D']]) {
     const r = setup(votes.length)
@@ -198,7 +219,7 @@ test('Départ de l’hôte dans la salle et invalidation du jeton', async () => 
   assert.equal(back.state.host,other.state.me.id)
   assert.equal(back.state.players.length,1)
 })
-test('Départ pendant le vote avant ou après confirmation', () => {
+test('Départ pendant le vote avant ou après le premier choix', () => {
   for (const voted of [true,false]) {
     const r = setup(4)
     all(r)
