@@ -1,3 +1,4 @@
+import { active, summary, overview } from './overview.js'
 import { randomInt } from 'node:crypto'
 import config from '../data/config.json' with { type: 'json' }
 import roles from '../data/personnages.json' with { type: 'json' }
@@ -32,6 +33,9 @@ async function route(req, env) {
   let input
   try { input = JSON.parse(new TextDecoder().decode(buffer.subarray(0, size))) }
   catch { return error('JSON invalide') }
+  if (input?.op === 'overview') {
+    return Response.json({ games: await (await directory(env).fetch(req.url)).json() })
+  }
   if (!['create', 'join', 'poll', 'act', 'leave'].includes(input?.op)) return error('Requête invalide')
   if (input.version !== version) return error('Données différentes du serveur. Rechargez la page.')
   const creating = input.op === 'create'
@@ -67,7 +71,8 @@ export default {
 }
 
 export class GameRoom {
-  constructor(ctx) {
+  constructor(ctx, env) {
+    this.env = env
     this.ctx = ctx
     this.storage = ctx.storage
     this.presence = new Map()
@@ -107,14 +112,48 @@ export class GameRoom {
 
       this.presence = new Map(room.players.map(p => [p.id, p.seen]))
       const expires = Date.now() + lifetime
+      const publish = !room.players.length || input.op !== 'poll' || expires - saved.expires >= 60000
       if (!room.players.length) await this.clear()
       // Les consultations seules ne provoquent qu’une sauvegarde par minute.
-      else if (input.op !== 'poll' || expires - saved.expires >= 60000) {
+      else if (publish) {
         const { c, roles, events, ...state } = room
         if (!saved) await this.storage.setAlarm(expires)
         await this.storage.put('game', { state, expires, version })
       }
+      if (publish && this.env?.DIRECTORY) {
+        try {
+          await directory(this.env).fetch(request.url, {
+            method: 'POST', body: JSON.stringify({ code: input.code, row: summary(room) })
+          })
+        } catch { console.warn('Registre temporairement indisponible') }
+      }
       return Response.json(result)
     })
   }
+}
+
+// Registre interne partagé. Aucune requête cliente ne peut y écrire directement.
+export class Directory {
+  constructor(ctx) { this.storage = ctx.storage }
+
+  async fetch(request) {
+    if (request.method === 'GET') return Response.json(overview(await this.storage.list()))
+    const { code, row } = await request.json()
+    if (row) {
+      await this.storage.put(code, row)
+      if (await this.storage.getAlarm() == null) await this.storage.setAlarm(Date.now() + 3600000)
+    } else await this.storage.delete(code)
+    return new Response(null, { status: 204 })
+  }
+
+  async alarm() {
+    const rows = await this.storage.list()
+    const live = new Map(active(rows))
+    for (const code of rows.keys()) if (!live.has(code)) await this.storage.delete(code)
+    if (live.size) await this.storage.setAlarm(Date.now() + 3600000)
+  }
+}
+
+function directory(env) {
+  return env.DIRECTORY.get(env.DIRECTORY.idFromName('games'))
 }

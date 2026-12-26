@@ -72,3 +72,11 @@ Essai manuel conseillé sur trois appareils ou plus. Vérifiez la lisibilité en
 Votre choix reste surligné jusqu’à ce que vous le changiez ou que tout le monde ait voté. Les résultats s’affichent alors sur tous les écrans. Seul l’hôte peut poursuivre la partie. Chaque sélection enregistre immédiatement un vote secret et remplace le choix précédent. Le vote se termine dès que tous les joueurs ont répondu. La décision qui reçoit le plus de voix s’applique à tous. À quatre joueurs, un vote de 2–1–1 suffit pour l’emporter. Si plusieurs décisions arrivent à égalité en tête, Noël perd 1 point et les scores personnels restent inchangés. Cette pénalité s’ajoute à l’impact initial de l’événement.
 
 Le bouton Quitter la partie demande confirmation. Le joueur sort du classement et son vote en cours est retiré. La partie continue si au moins trois joueurs restent. Sinon elle s’arrête sans gagnant. Fermer simplement son navigateur conserve sa place.
+
+## Vérifier les parties avant un déploiement
+
+Ouvrir directement `parties.html`. Aucun lien dans le jeu. Toute personne qui connaît l’adresse peut consulter les statistiques anonymes sans mot de passe.
+
+Le suivi distingue les parties commencées des salles en attente. Il compte les joueurs inscrits, y compris ceux temporairement déconnectés. Les parties terminées, annulées ou inactives depuis quatre heures sont exclues. La page se rafraîchit toutes les 10 secondes. Sur Cloudflare, chaque action actualise le registre, et les simples consultations des joueurs le font environ une fois par minute.
+
+Publier les fichiers du site et déployer le Worker avec la migration v2. Après la première installation, les salles existantes apparaissent à leur prochaine sauvegarde. Le suivi est indicatif et ne bloque aucune création de partie.

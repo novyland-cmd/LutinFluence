@@ -24,3 +24,11 @@ simple = { limit = 720, period = 60 }
 name = "CREATIONS"
 namespace_id = "13002"
 simple = { limit = 6, period = 60 }
+
+[[durable_objects.bindings]]
+name = "DIRECTORY"
+class_name = "Directory"
+
+[[migrations]]
+tag = "v2"
+new_sqlite_classes = ["Directory"]

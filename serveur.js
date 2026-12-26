@@ -1,3 +1,4 @@
+import { summary, overview } from './server/overview.js'
 import { play as apply } from './server/play.js'
 import http from 'node:http'
 import { readFileSync } from 'node:fs'
@@ -15,6 +16,9 @@ try {
 const rooms = new Map()
 setInterval(() => { for (const [id, r] of rooms) if (r.players.every(p => Date.now() - p.seen > 4 * 3600000)) rooms.delete(id) }, 60000).unref()
 function play({ op, code, token, name, action, version }) {
+  if (op === 'overview') {
+    return { games: overview(Array.from(rooms, ([code, room]) => [code, summary(room)])) }
+  }
   if (problem) throw Error(problem)
   if (version !== signature) throw Error('Données différentes du serveur. Rechargez la page.')
   if (op === 'create') {
@@ -52,7 +56,7 @@ export const server = http.createServer(async (req, res) => {
   }
   try {
     const f = path === '/' ? 'index.html' : path.slice(1)
-    if (!/^(index\.html|(?:css|images|js|data|vendor)\/[\w./-]+)$/.test(f) || f.includes('..')) throw Error()
+    if (!/^(parties\.html|index\.html|(?:css|images|js|data|vendor)\/[\w./-]+)$/.test(f) || f.includes('..')) throw Error()
     const mime = types[f.split('.').pop()]
     if (!mime) throw Error()
     res.setHeader('Content-Type', mime)

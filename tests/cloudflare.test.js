@@ -2,7 +2,7 @@ import test from 'node:test'
 import assert from 'node:assert/strict'
 import { readFileSync } from 'node:fs'
 import { runInNewContext } from 'node:vm'
-import worker, { GameRoom } from '../server/worker.js'
+import worker, { GameRoom, Directory } from '../server/worker.js'
 import { files, fingerprint, validate } from '../js/data-loader.js'
 import { configure, send, invitation } from '../js/multiplayer.js'
 
@@ -30,7 +30,7 @@ function harness() {
         }
         const ctx = objects.get(code)
         // Simuler une éviction entre chaque requête.
-        return { fetch: (url, init) => new GameRoom(ctx).fetch(new Request(url, init)) }
+        return { fetch: (url, init) => new GameRoom(ctx, env).fetch(new Request(url, init)) }
       }
     }
   }
@@ -135,4 +135,32 @@ test('Client • adresse API, empreinte, invitation et QR en production et sur W
   }
   copy[0].points.initial++
   assert.notEqual(fingerprint(copy), version)
+})
+
+test('Suivi sans mot de passe • accès, confidentialité, expiration et fermeture', async () => {
+  const { api, env } = harness()
+  const rows = new Map()
+  const storage = {
+    list: () => rows, put: (key, value) => rows.set(key, value),
+    delete: key => rows.delete(key), getAlarm: () => null, setAlarm() {}
+  }
+  const registry = new Directory({ storage })
+  env.DIRECTORY = { idFromName: x => x, get: () => ({
+    fetch: (url, init) => registry.fetch(new Request(url, init))
+  }) }
+  const overview = () => api({ op: 'overview' })
+  assert.deepEqual((await overview()).games, [])
+  const a = await api({ op: 'create', name: 'Secret' })
+  const code = a.state.code
+  assert.deepEqual((await overview()).games, [{ waiting: true, players: 1, minutes: 0 }])
+  await api({ op: 'join', code, name: 'B' })
+  await api({ op: 'join', code, name: 'C' })
+  await api({ op: 'act', code, token: a.token, action: { phase: 'LOBBY', round: 0, value: true } })
+  assert.deepEqual((await overview()).games, [{ waiting: false, players: 3, minutes: 0 }])
+  rows.set('ancien', { seen: 0 })
+  assert.equal((await overview()).games.length, 1)
+  await registry.alarm()
+  assert.equal(rows.size, 1)
+  await api({ op: 'leave', code, token: a.token })
+  assert.deepEqual((await overview()).games, [])
 })

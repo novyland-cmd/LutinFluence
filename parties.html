@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="fr-CA">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Parties en cours · LutinFluence</title>
+<link rel="stylesheet" href="css/style.css">
+<style>
+h1{font-size:clamp(2.2rem,8vw,3.6rem)}
+#total{color:#ffda87;font-size:1.25rem}
+article{display:grid;grid-template-columns:1fr auto;text-align:left;gap:6px}
+article small{grid-column:1/-1}
+</style>
+<main>
+<header>🎄 LUTINFLUENCE</header>
+<h1>Parties en cours</h1>
+<div role="status">
+<h2 id="total">Vérification…</h2>
+<p id="message"></p>
+</div>
+<section id="games"></section>
+<small id="updated"></small>
+<p>Actualisation toutes les 10 secondes. Le décompte inclut les joueurs temporairement déconnectés.</p>
+</main>
+<script type="module" src="js/parties.js"></script>
+</html>
